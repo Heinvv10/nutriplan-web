@@ -1,218 +1,140 @@
-'use client'
-
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-
-const tiers = [
+const PLANS = [
   {
     name: 'Starter',
     price: 'R299',
-    period: '/mo',
-    desc: 'Perfect for solo practitioners just getting started.',
+    per: '/month',
+    desc: 'Perfect for solo practitioners getting started.',
     features: [
-      '15 active clients',
-      'AI meal plan builder',
+      'Up to 15 active clients',
+      'AI meal plans',
       '1M+ food database',
-      'Branded mobile app',
-      'Basic progress tracking',
+      'Client app',
+      'Basic tracking',
       'Email support',
     ],
     cta: 'Start Free Trial',
-    highlighted: false,
+    href: 'https://app.nutriplan.co.za/register',
+    highlight: false,
   },
   {
     name: 'Professional',
     price: 'R699',
-    period: '/mo',
-    desc: 'Everything you need to run a thriving nutrition practice.',
+    per: '/month',
+    desc: 'For growing practices that need unlimited everything.',
     features: [
       'Unlimited clients',
-      'Advanced AI (GPT-4 powered)',
-      'Fully branded client portal',
-      'Smart scheduling & reminders',
-      'Invoicing & online payments',
+      'Advanced AI + custom plans',
+      'Branded portal',
+      'Smart scheduling',
+      'Invoicing & payments',
       'Priority support',
+      'WhatsApp reminders',
     ],
     cta: 'Start Free Trial',
-    highlighted: true,
-    badge: 'Most Popular',
+    href: 'https://app.nutriplan.co.za/register',
+    highlight: true,
   },
   {
     name: 'Clinic',
     price: 'R1,499',
-    period: '/mo',
-    desc: 'For multi-practitioner clinics and nutrition teams.',
+    per: '/month',
+    desc: 'For teams and multi-practitioner clinics.',
     features: [
       'Up to 10 practitioners',
-      'Team collaboration tools',
-      'Custom branding & domain',
-      'Advanced analytics & reports',
+      'Team collaboration',
+      'Custom domain',
+      'Advanced analytics',
       'API access',
-      'Dedicated account manager',
+      'Account manager',
+      'SLA guarantee',
     ],
     cta: 'Contact Sales',
-    highlighted: false,
+    href: '/demo',
+    highlight: false,
   },
-]
+] as const
 
 export default function Pricing() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
-
   return (
-    <section className="py-24 px-8" style={{ background: '#F8FAFC' }} id="pricing">
-      <div className="max-w-[1200px] mx-auto" ref={ref}>
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
+    <section className="py-24" style={{ background: '#F8FAFC' }} id="pricing">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="text-center mb-16">
           <div
-            className="inline-block text-[12px] font-bold uppercase px-[13px] py-[5px] rounded-full mb-3.5"
-            style={{
-              background: '#F0FDF4',
-              border: '1px solid #DCFCE7',
-              color: '#16A34A',
-              letterSpacing: '1px',
-            }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
+            style={{ background: '#F0FDF4', color: '#15803D', border: '1px solid #DCFCE7' }}
           >
             Pricing
           </div>
           <h2
-            className="font-display font-extrabold text-[#0F172A] leading-[1.15] mb-3.5"
-            style={{ fontSize: 'clamp(28px,3vw,44px)', letterSpacing: '-1px' }}
+            className="font-bold mb-4"
+            style={{ fontSize: 'clamp(28px,3.5vw,44px)', color: '#0F172A', letterSpacing: '-1px' }}
           >
             Simple, transparent pricing
           </h2>
-          <p className="text-[16.5px] text-[#64748B] max-w-[460px] mx-auto leading-[1.75]">
-            No hidden fees. Cancel any time. All plans include a 14-day free trial.
+          <p className="text-lg" style={{ color: '#475569' }}>
+            No hidden fees. Cancel anytime. 14-day free trial on all plans.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-          {tiers.map((tier, i) => (
-            <motion.div
-              key={tier.name}
-              initial={{ opacity: 0, y: 28 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: i * 0.12 }}
-              className="relative rounded-[16px] p-[32px] transition-all duration-300"
-              style={
-                tier.highlighted
-                  ? {
-                      background: '#0F172A',
-                      border: '2px solid #16A34A',
-                      boxShadow: '0 28px 72px rgba(0,0,0,.25)',
-                      transform: 'scale(1.04)',
-                      zIndex: 10,
-                    }
-                  : {
-                      background: '#fff',
-                      border: '1.5px solid #E2E8F0',
-                    }
-              }
+        <div className="grid md:grid-cols-3 gap-6 items-start">
+          {PLANS.map(p => (
+            <div
+              key={p.name}
+              className={`rounded-2xl bg-white transition-all ${p.highlight ? 'ring-2 ring-green-600 scale-105' : ''}`}
+              style={p.highlight ? {} : { border: '1px solid #E2E8F0' }}
             >
-              {tier.badge && (
+              {p.highlight && (
                 <div
-                  className="absolute -top-4 left-1/2 -translate-x-1/2 text-[12px] font-bold text-white px-4 py-[5px] rounded-full whitespace-nowrap"
-                  style={{ background: 'linear-gradient(135deg,#16A34A,#22C55E)' }}
+                  className="px-6 py-2.5 text-center text-xs font-bold text-white"
+                  style={{
+                    background: 'linear-gradient(135deg,#15803D,#22C55E)',
+                    borderTopLeftRadius: '16px',
+                    borderTopRightRadius: '16px',
+                  }}
                 >
-                  {tier.badge}
+                  ⚡ Most Popular
                 </div>
               )}
 
-              <div
-                className="text-[13px] font-bold mb-1"
-                style={{ color: tier.highlighted ? 'rgba(255,255,255,0.55)' : '#64748B' }}
-              >
-                {tier.name}
-              </div>
+              <div className="p-6 md:p-8">
+                <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: '#94A3B8' }}>
+                  {p.name}
+                </div>
+                <div className="font-bold mb-1" style={{ fontSize: '44px', color: '#0F172A', letterSpacing: '-2px' }}>
+                  {p.price}
+                </div>
+                <div className="text-sm mb-4" style={{ color: '#64748B' }}>{p.per}</div>
+                <p className="text-sm leading-relaxed mb-8" style={{ color: '#64748B' }}>{p.desc}</p>
 
-              <div className="flex items-end gap-1 mb-2">
-                <span
-                  className="font-display font-extrabold leading-none"
-                  style={{
-                    fontSize: '40px',
-                    color: tier.highlighted ? '#fff' : '#0F172A',
-                    letterSpacing: '-1.5px',
-                  }}
+                <a
+                  href={p.href}
+                  className={`block w-full text-center py-3 rounded-lg text-sm font-semibold no-underline mb-8 transition-all ${p.highlight ? 'text-white hover:opacity-90' : 'hover:bg-green-50'}`}
+                  style={p.highlight
+                    ? { background: '#15803D', color: '#FFFFFF' }
+                    : { color: '#15803D', border: '1.5px solid #DCFCE7' }}
                 >
-                  {tier.price}
-                </span>
-                <span
-                  className="text-[14px] mb-[6px]"
-                  style={{ color: tier.highlighted ? 'rgba(255,255,255,0.45)' : '#64748B' }}
-                >
-                  {tier.period}
-                </span>
+                  {p.cta} →
+                </a>
+
+                <ul className="space-y-3">
+                  {p.features.map(f => (
+                    <li key={f} className="flex items-center gap-3 text-sm" style={{ color: '#475569' }}>
+                      <svg
+                        className="w-4 h-4 flex-shrink-0"
+                        style={{ color: '#15803D' }}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <p
-                className="text-[13.5px] leading-[1.65] mb-6"
-                style={{ color: tier.highlighted ? 'rgba(255,255,255,0.55)' : '#64748B' }}
-              >
-                {tier.desc}
-              </p>
-
-              <button
-                className="w-full py-3 rounded-[10px] font-semibold text-[14.5px] cursor-pointer transition-all duration-200 border-0"
-                style={
-                  tier.highlighted
-                    ? {
-                        background: 'linear-gradient(135deg,#16A34A,#22C55E)',
-                        color: '#fff',
-                        boxShadow: '0 6px 22px rgba(22,163,74,.38)',
-                      }
-                    : {
-                        background: '#F0FDF4',
-                        color: '#16A34A',
-                        border: '1.5px solid #DCFCE7',
-                      }
-                }
-                onMouseEnter={(e) => {
-                  if (tier.highlighted) {
-                    e.currentTarget.style.boxShadow = '0 10px 32px rgba(22,163,74,.5)'
-                    e.currentTarget.style.transform = 'translateY(-1px)'
-                  } else {
-                    e.currentTarget.style.background = '#DCFCE7'
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (tier.highlighted) {
-                    e.currentTarget.style.boxShadow = '0 6px 22px rgba(22,163,74,.38)'
-                    e.currentTarget.style.transform = 'translateY(0)'
-                  } else {
-                    e.currentTarget.style.background = '#F0FDF4'
-                  }
-                }}
-              >
-                {tier.cta}
-              </button>
-
-              <div
-                className="my-6"
-                style={{ borderTop: `1px solid ${tier.highlighted ? 'rgba(255,255,255,0.12)' : '#E2E8F0'}` }}
-              />
-
-              <ul className="space-y-3">
-                {tier.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-[13.5px]">
-                    <span
-                      className="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0"
-                      style={
-                        tier.highlighted
-                          ? { background: 'rgba(22,163,74,0.2)', color: '#22C55E' }
-                          : { background: '#DCFCE7', color: '#16A34A' }
-                      }
-                    >
-                      ✓
-                    </span>
-                    <span style={{ color: tier.highlighted ? 'rgba(255,255,255,0.8)' : '#334155' }}>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

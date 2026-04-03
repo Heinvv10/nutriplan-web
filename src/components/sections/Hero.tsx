@@ -1,236 +1,215 @@
 'use client'
 
-import { motion } from 'framer-motion'
+const CLIENTS = [
+  { initials: 'RD', color: '#15803D' },
+  { initials: 'SN', color: '#0D9488' },
+  { initials: 'NC', color: '#2563EB' },
+  { initials: 'CD', color: '#7C3AED' },
+  { initials: 'WC', color: '#DC2626' },
+]
+
+const STATS = [
+  { label: 'Active Clients', val: '12', icon: '👥' },
+  { label: 'Plans Due',      val: '3',  icon: '📋' },
+  { label: 'Appointments',   val: '2',  icon: '📅' },
+]
+
+const RECENT_CLIENTS = [
+  { name: 'Sarah Johnson',   goal: 'Weight Loss',  date: '2 Apr', status: 'On Track',  statusColor: '#15803D', statusBg: '#DCFCE7' },
+  { name: 'Emma van Wyk',    goal: 'Sports Perf.', date: '1 Apr', status: 'Due Today', statusColor: '#D97706', statusBg: '#FEF3C7' },
+  { name: 'Mark Thompson',   goal: 'Diabetes Mgmt',date: '30 Mar',status: 'Review',    statusColor: '#2563EB', statusBg: '#DBEAFE' },
+]
+
+const WEEK = [
+  { day: 'Mon', booked: true  },
+  { day: 'Tue', booked: false },
+  { day: 'Wed', booked: true  },
+  { day: 'Thu', booked: true  },
+  { day: 'Fri', booked: false },
+]
+
+function DashboardCard() {
+  return (
+    <div
+      className="w-full bg-white rounded-2xl overflow-hidden"
+      style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.10)', border: '1px solid #E2E8F0', maxWidth: '480px' }}
+    >
+      {/* Browser window bar */}
+      <div className="px-4 py-3 flex items-center gap-2" style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
+        <div className="w-3 h-3 rounded-full" style={{ background: '#FF5F57' }} />
+        <div className="w-3 h-3 rounded-full" style={{ background: '#FEBC2E' }} />
+        <div className="w-3 h-3 rounded-full" style={{ background: '#28C840' }} />
+        <div className="flex-1 mx-3 h-6 rounded-md flex items-center px-3" style={{ background: '#E2E8F0' }}>
+          <span className="text-[11px]" style={{ color: '#94A3B8' }}>app.nutriplan.co.za/dashboard</span>
+        </div>
+      </div>
+
+      {/* App header */}
+      <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid #F1F5F9' }}>
+        <div>
+          <div className="text-sm font-bold" style={{ color: '#0F172A' }}>Good morning, Dr. Roberts 👋</div>
+          <div className="text-xs mt-0.5" style={{ color: '#94A3B8' }}>Friday, 3 April 2026</div>
+        </div>
+        <div
+          className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
+          style={{ background: 'linear-gradient(135deg,#15803D,#22C55E)' }}
+        >
+          DR
+        </div>
+      </div>
+
+      {/* Quick stats */}
+      <div className="grid grid-cols-3 gap-2.5 px-5 py-4" style={{ borderBottom: '1px solid #F1F5F9' }}>
+        {STATS.map(s => (
+          <div key={s.label} className="rounded-xl p-3 text-center" style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}>
+            <div className="text-base mb-0.5">{s.icon}</div>
+            <div className="text-xl font-bold" style={{ color: '#0F172A', letterSpacing: '-0.5px' }}>{s.val}</div>
+            <div className="text-[10px] leading-tight mt-0.5" style={{ color: '#94A3B8' }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Recent clients */}
+      <div className="px-5 py-4" style={{ borderBottom: '1px solid #F1F5F9' }}>
+        <div className="text-xs font-semibold mb-3" style={{ color: '#475569' }}>Recent Clients</div>
+        <div className="space-y-2">
+          {RECENT_CLIENTS.map(c => (
+            <div
+              key={c.name}
+              className="flex items-center gap-2.5 p-2.5 rounded-lg"
+              style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}
+            >
+              <div
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0"
+                style={{ background: '#15803D' }}
+              >
+                {c.name.split(' ').map(n => n[0]).join('')}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-semibold truncate" style={{ color: '#0F172A' }}>{c.name}</div>
+                <div className="text-[10px]" style={{ color: '#94A3B8' }}>{c.goal} · {c.date}</div>
+              </div>
+              <span
+                className="text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
+                style={{ background: c.statusBg, color: c.statusColor }}
+              >
+                {c.status}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Mini calendar */}
+      <div className="px-5 py-4">
+        <div className="text-xs font-semibold mb-3" style={{ color: '#475569' }}>This Week</div>
+        <div className="grid grid-cols-5 gap-1.5">
+          {WEEK.map(d => (
+            <div key={d.day} className="text-center">
+              <div className="text-[10px] mb-1" style={{ color: '#94A3B8' }}>{d.day}</div>
+              <div
+                className="rounded-lg py-2"
+                style={d.booked
+                  ? { background: '#DCFCE7', border: '1px solid #BBF7D0' }
+                  : { background: '#F8FAFC', border: '1px solid #F1F5F9' }}
+              >
+                <div
+                  className="text-[11px] font-bold"
+                  style={{ color: d.booked ? '#15803D' : '#CBD5E1' }}
+                >
+                  {d.booked ? '●' : '·'}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Hero() {
   return (
-    <section
-      className="min-h-screen flex flex-col justify-center pt-[120px] pb-20 px-8 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg,#fff 0%,#F0FDF4 55%,#DCFCE7 100%)' }}
-    >
-      {/* blobs */}
-      <div
-        className="absolute pointer-events-none"
-        style={{ top: '-120px', right: '-80px', width: '620px', height: '620px', background: 'radial-gradient(circle,rgba(34,197,94,.14) 0%,transparent 68%)' }}
-      />
-      <div
-        className="absolute pointer-events-none"
-        style={{ bottom: '-60px', left: '-120px', width: '440px', height: '440px', background: 'radial-gradient(circle,rgba(22,163,74,.09) 0%,transparent 68%)' }}
-      />
+    <section className="pt-24 pb-16 overflow-hidden" style={{ background: '#FFFFFF' }}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
 
-      <div className="max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-[72px] items-center relative z-10">
-        {/* Left */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <div
-            className="inline-flex items-center gap-2 rounded-full px-[14px] py-[6px] text-[12.5px] font-semibold text-[#16A34A] mb-[22px]"
-            style={{ background: '#F0FDF4', border: '1px solid #DCFCE7' }}
-          >
-            <span
-              className="w-[7px] h-[7px] rounded-full bg-[#22C55E]"
-              style={{ animation: 'pulse 2s infinite' }}
-            />
-            Now with AI-powered meal generation
-          </div>
-
-          <h1
-            className="font-display font-extrabold leading-[1.1] text-navy mb-[18px]"
-            style={{ fontSize: 'clamp(36px,4.2vw,60px)', letterSpacing: '-1.5px' }}
-          >
-            Nutrition planning that{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg,#16A34A,#22C55E)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
+          {/* Left — copy */}
+          <div className="py-8 md:py-16">
+            {/* Trust badge */}
+            <div
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6"
+              style={{ background: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' }}
             >
-              actually works
-            </span>
-          </h1>
+              <span
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ background: '#22C55E', animation: 'pulse-dot 2s infinite' }}
+              />
+              Trusted by 12,000+ South African practitioners
+            </div>
 
-          <p className="text-[17.5px] text-[#64748B] leading-[1.75] max-w-[460px] mb-[34px]">
-            Build personalised meal plans in seconds, track client progress effortlessly, and grow your practice — all from one beautiful platform.
-          </p>
-
-          <div className="flex gap-3.5 items-center flex-wrap">
-            <button
-              className="px-7 py-3.5 bg-[#16A34A] text-white border-0 rounded-[10px] text-[15.5px] font-semibold cursor-pointer font-sans transition-all duration-200"
-              style={{ boxShadow: '0 6px 22px rgba(22,163,74,.38)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#15803D'
-                e.currentTarget.style.transform = 'translateY(-2px)'
-                e.currentTarget.style.boxShadow = '0 10px 32px rgba(22,163,74,.5)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#16A34A'
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = '0 6px 22px rgba(22,163,74,.38)'
-              }}
+            <h1
+              className="font-bold mb-5 leading-tight"
+              style={{ fontSize: 'clamp(34px,4.5vw,56px)', color: '#0F172A', letterSpacing: '-1.5px' }}
             >
-              Start for Free — No credit card
-            </button>
-            <button
-              className="px-[22px] py-3.5 bg-white text-navy border-[1.5px] border-[#E2E8F0] rounded-[10px] text-[15.5px] font-medium cursor-pointer font-sans transition-all duration-200 flex items-center gap-2"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#16A34A'
-                e.currentTarget.style.color = '#16A34A'
-                e.currentTarget.style.transform = 'translateY(-2px)'
-                e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,.08)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#E2E8F0'
-                e.currentTarget.style.color = '#0F172A'
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-                <polygon points="10,8 16,12 10,16" fill="currentColor"/>
-              </svg>
-              Watch Demo
-            </button>
-          </div>
+              The nutrition platform<br />
+              <span style={{ color: '#15803D' }}>built for dietitians.</span>
+            </h1>
 
-          <div className="mt-[46px] flex gap-9">
-            {[
-              { num: '12', suffix: 'K+', label: 'Active practitioners' },
-              { num: '4.9', suffix: '★', label: 'Average rating' },
-              { num: '98', suffix: '%', label: 'Client satisfaction' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div
-                  className="font-display font-extrabold text-[30px] text-navy leading-none"
-                >
-                  {stat.num}
-                  <em className="text-[#16A34A] not-italic">{stat.suffix}</em>
-                </div>
-                <div className="text-[12.5px] text-[#64748B] mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+            <p className="mb-8 leading-relaxed" style={{ fontSize: '18px', color: '#475569', maxWidth: '440px' }}>
+              Build personalised meal plans in seconds, manage clients effortlessly, and grow your
+              practice — all in one platform designed for South African nutrition professionals.
+            </p>
 
-        {/* Right — Dashboard card */}
-        <motion.div
-          className="relative flex justify-center items-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div
-            className="bg-white p-[26px] w-full max-w-[400px] relative"
-            style={{
-              borderRadius: '20px',
-              boxShadow: '0 30px 80px rgba(0,0,0,.12)',
-              border: '1px solid rgba(226,232,240,.6)',
-            }}
-          >
-            {/* Card header */}
-            <div className="flex items-center gap-3 mb-[18px]">
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-white text-[18px] flex-shrink-0"
-                style={{ background: 'linear-gradient(135deg,#22C55E,#16A34A)' }}
+            <div className="flex flex-wrap gap-3 mb-10">
+              <a
+                href="https://app.nutriplan.co.za/register"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-semibold text-white no-underline transition-all hover:opacity-90 hover:shadow-lg"
+                style={{ background: '#15803D', boxShadow: '0 4px 16px rgba(21,128,61,0.3)' }}
               >
-                👩‍⚕️
+                Start Free Trial
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a
+                href="/demo"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-medium no-underline transition-all hover:bg-slate-50"
+                style={{ color: '#334155', border: '1.5px solid #E2E8F0', background: '#fff' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#15803D"><path d="M8 5v14l11-7z" /></svg>
+                Watch 3-min Demo
+              </a>
+            </div>
+
+            {/* Social proof */}
+            <div className="flex items-center gap-4">
+              <div className="flex -space-x-2">
+                {CLIENTS.map(c => (
+                  <div
+                    key={c.initials}
+                    className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-[10px] font-bold"
+                    style={{ background: c.color }}
+                  >
+                    {c.initials}
+                  </div>
+                ))}
               </div>
               <div>
-                <div className="font-bold text-[14px]">Sarah Johnson, RD</div>
-                <div className="text-[12px] text-[#64748B]">Client · Week 3 Progress</div>
-              </div>
-            </div>
-
-            <div className="font-bold text-[11px] mb-3 text-[#334155] uppercase tracking-[0.5px]">
-              Today&apos;s Meal Plan
-            </div>
-
-            {[
-              { emoji: '🥣', name: 'Greek Yoghurt Parfait', time: 'Breakfast · 08:00', cal: '320 kcal' },
-              { emoji: '🥗', name: 'Grilled Chicken Salad', time: 'Lunch · 13:00', cal: '450 kcal' },
-              { emoji: '🐟', name: 'Baked Salmon & Quinoa', time: 'Dinner · 19:00', cal: '580 kcal' },
-            ].map((meal) => (
-              <div
-                key={meal.name}
-                className="flex items-center gap-2.5 py-[9px] px-[11px] rounded-[10px] mb-[7px] bg-[#F8FAFC] transition-colors duration-200 hover:bg-[#F0FDF4]"
-              >
-                <div className="text-[20px] w-8 text-center flex-shrink-0">{meal.emoji}</div>
-                <div className="flex-1">
-                  <div className="text-[13px] font-semibold">{meal.name}</div>
-                  <div className="text-[11.5px] text-[#64748B]">{meal.time}</div>
+                <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>
+                  <span style={{ color: '#F59E0B' }}>★★★★★</span> 4.9/5
                 </div>
-                <div
-                  className="text-[11.5px] font-bold text-[#16A34A] whitespace-nowrap px-[9px] py-[3px] rounded-full"
-                  style={{ background: '#DCFCE7' }}
-                >
-                  {meal.cal}
-                </div>
-              </div>
-            ))}
-
-            {/* Progress bars */}
-            <div className="mt-3.5">
-              <div className="flex justify-between text-[11.5px] mb-[5px]">
-                <span className="text-[#64748B] font-medium">Daily calories</span>
-                <span className="text-[#16A34A] font-bold">1,350 / 1,800 kcal</span>
-              </div>
-              <div className="h-[7px] bg-[#E2E8F0] rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: '75%', background: 'linear-gradient(90deg,#16A34A,#22C55E)' }}
-                />
-              </div>
-            </div>
-            <div className="mt-2.5">
-              <div className="flex justify-between text-[11.5px] mb-[5px]">
-                <span className="text-[#64748B] font-medium">Protein</span>
-                <span className="text-[#16A34A] font-bold">92g / 120g</span>
-              </div>
-              <div className="h-[7px] bg-[#E2E8F0] rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: '77%', background: 'linear-gradient(90deg,#0EA5E9,#38BDF8)' }}
-                />
+                <div className="text-xs" style={{ color: '#64748B' }}>from 2,400+ reviews</div>
               </div>
             </div>
           </div>
 
-          {/* Floating badges */}
-          <div
-            className="absolute bg-white rounded-xl py-[9px] px-3.5 flex items-center gap-[7px] text-[12.5px] font-semibold whitespace-nowrap text-[#16A34A]"
-            style={{
-              top: '-18px',
-              right: '-24px',
-              boxShadow: '0 8px 28px rgba(0,0,0,.11)',
-              border: '1px solid #E2E8F0',
-            }}
-          >
-            ✅ Plan sent to client
+          {/* Right — dashboard product UI */}
+          <div className="flex justify-center md:justify-end items-center animate-float">
+            <DashboardCard />
           </div>
-          <div
-            className="absolute bg-white rounded-xl py-[9px] px-3.5 flex items-center gap-[7px] text-[11.5px] font-semibold whitespace-nowrap text-[#334155]"
-            style={{
-              bottom: '-18px',
-              left: '-24px',
-              boxShadow: '0 8px 28px rgba(0,0,0,.11)',
-              border: '1px solid #E2E8F0',
-            }}
-          >
-            ⚡ Generated in 8 seconds
-          </div>
-        </motion.div>
+        </div>
       </div>
-
-      <style>{`
-        @keyframes pulse {
-          0%,100% { opacity:1; transform:scale(1); }
-          50% { opacity:.5; transform:scale(.75); }
-        }
-      `}</style>
     </section>
   )
 }
