@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPlan — Smarter Nutrition. Better Outcomes.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#16A34A;--gl:#22C55E;--g50:#F0FDF4;--g100:#DCFCE7;
+  --navy:#0F172A;--slate:#334155;--muted:#64748B;
+  --border:#E2E8F0;--white:#fff;--bg:#F8FAFC;
+  --r:12px;
+  --sh:0 4px 6px -1px rgba(0,0,0,.08),0 2px 4px -1px rgba(0,0,0,.06);
+  --shlg:0 20px 60px rgba(0,0,0,.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;color:var(--navy);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(226,232,240,.8);height:70px;display:flex;align-items:center}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 32px;width:100%;display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:21px;color:var(--navy);text-decoration:none;flex-shrink:0}
+.logo-ic{width:36px;height:36px;background:linear-gradient(135deg,#16A34A,#22C55E);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 4px 14px rgba(22,163,74,.35)}
+.logo span{color:var(--g)}
+.nl{display:flex;align-items:center;gap:2px;list-style:none}
+.nl a{display:block;padding:7px 15px;border-radius:8px;font-size:14.5px;font-weight:500;color:var(--slate);text-decoration:none;transition:all .18s}
+.nl a:hover{background:var(--g50);color:var(--g)}
+.nav-act{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn-ghost{padding:8px 18px;border-radius:8px;border:none;font-size:14.5px;font-weight:500;cursor:pointer;color:var(--slate);background:transparent;transition:all .18s;font-family:inherit}
+.btn-ghost:hover{background:var(--bg);color:var(--navy)}
+.btn-nav{padding:9px 20px;border-radius:9px;border:none;background:var(--g);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 14px rgba(22,163,74,.32)}
+.btn-nav:hover{background:#15803D;box-shadow:0 6px 22px rgba(22,163,74,.44);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 32px 80px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#F0FDF4 55%,#DCFCE7 100%)}
+.hero-blob1{position:absolute;top:-120px;right:-80px;width:620px;height:620px;background:radial-gradient(circle,rgba(34,197,94,.14) 0%,transparent 68%);pointer-events:none}
+.hero-blob2{position:absolute;bottom:-60px;left:-120px;width:440px;height:440px;background:radial-gradient(circle,rgba(22,163,74,.09) 0%,transparent 68%);pointer-events:none}
+.hero-in{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--g50);border:1px solid var(--g100);color:var(--g);border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:600;margin-bottom:22px}
+.pulse{width:7px;height:7px;background:var(--gl);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.hero h1{font-family:'Sora',sans-serif;font-size:clamp(36px,4.2vw,60px);font-weight:800;line-height:1.1;color:var(--navy);margin-bottom:18px;letter-spacing:-1.5px}
+.hero h1 .hl{background:linear-gradient(135deg,#16A34A,#22C55E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17.5px;color:var(--muted);line-height:1.75;max-width:460px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-hp{padding:14px 28px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:15.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .22s;box-shadow:0 6px 22px rgba(22,163,74,.38)}
+.btn-hp:hover{background:#15803D;transform:translateY(-2px);box-shadow:0 10px 32px rgba(22,163,74,.5)}
+.btn-hs{padding:14px 22px;background:#fff;color:var(--navy);border:1.5px solid var(--border);border-radius:10px;font-size:15.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .22s;display:flex;align-items:center;gap:8px}
+.btn-hs:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px);box-shadow:var(--sh)}
+.hero-stats{margin-top:46px;display:flex;gap:36px}
+.hstat .num{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.hstat .num em{color:var(--g);font-style:normal}
+.hstat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* hero card */
+.hero-vis{position:relative;display:flex;justify-content:center;align-items:center}
+.h-card{background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.12);padding:26px;width:100%;max-width:400px;border:1px solid rgba(226,232,240,.6);position:relative}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
+.ch-t .nm{font-weight:700;font-size:14px}
+.ch-t .sb{font-size:12px;color:var(--muted)}
+.mt{font-weight:700;font-size:13px;margin-bottom:12px;color:var(--slate);text-transform:uppercase;letter-spacing:.5px;font-size:11px}
+.mr{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;margin-bottom:7px;background:var(--bg);transition:background .2s}
+.mr:hover{background:var(--g50)}
+.me{font-size:20px;width:32px;text-align:center;flex-shrink:0}
+.mi{flex:1}
+.mi .mn{font-size:13px;font-weight:600}
+.mi .md{font-size:11.5px;color:var(--muted)}
+.mc{font-size:11.5px;font-weight:700;color:var(--g);background:var(--g100);padding:3px 9px;border-radius:100px;white-space:nowrap}
+.prog{margin-top:14px}
+.pl{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+.pl span:first-child{color:var(--muted);font-weight:500}
+.pl span:last-child{color:var(--g);font-weight:700}
+.pb{height:7px;background:var(--border);border-radius:100px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#16A34A,#22C55E);border-radius:100px}
+.fb1,.fb2{position:absolute;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.11);padding:9px 14px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid var(--border)}
+.fb1{top:-18px;right:-24px;color:var(--g)}
+.fb2{bottom:-18px;left:-24px;color:var(--slate);font-size:11.5px}
+
+/* ── TRUST BAR ── */
+.trust{background:var(--navy);padding:44px 32px;text-align:center}
+.trust-in{max-width:980px;margin:0 auto}
+.trust-lbl{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:28px}
+.trust-logos{display:flex;align-items:center;justify-content:center;gap:52px;flex-wrap:wrap}
+.tl{font-size:18px;font-weight:800;letter-spacing:-.5px;color:rgba(255,255,255,.3);font-family:'Sora',sans-serif;transition:color .2s;cursor:default}
+.tl:hover{color:rgba(255,255,255,.65)}
+
+/* ── SECTIONS SHARED ── */
+.sec{padding:96px 32px}
+.sec-in{max-width:1200px;margin:0 auto}
+.sec-tag{display:inline-block;background:var(--g50);color:var(--g);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 13px;border-radius:100px;border:1px solid var(--g100);margin-bottom:14px}
+.sec-h{font-family:'Sora',sans-serif;font-size:clamp(28px,3vw,44px);font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-1px;margin-bottom:14px;max-width:580px}
+.sec-p{font-size:16.5px;color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:60px}
+
+/* ── FEATURES ── */
+.feat-bg{background:#fff}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fc{padding:30px;border-radius:16px;border:1.5px solid var(--border);transition:all .28s;position:relative;overflow:hidden;background:#fff}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--g50),transparent 60%);opacity:0;transition:opacity .28s}
+.fc:hover{border-color:var(--g);transform:translateY(-4px);box-shadow:var(--shlg)}
+.fc:hover::before{opacity:1}
+.fi{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#F0FDF4,#DCFCE7);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;border:1px solid var(--g100);position:relative;z-index:1}
+.ft{font-weight:700;font-size:16px;margin-bottom:9px;color:var(--navy);position:relative;z-index:1}
+.fd{font-size:13.5px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
+.ftag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--g);background:var(--g50);padding:3px 10px;border-radius:100px;position:relative;z-index:1}
+
+/* ── HOW IT WORKS ── */
+.how-bg{background:linear-gradient(180deg,#F8FAFC 0%,#F0FDF4 100%)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:16.5%;right:16.5%;height:1.5px;background:linear-gradient(90deg,var(--gl),var(--g));opacity:.25}
+.step{text-align:center}
+.sn{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;font-family:'Sora',sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(22,163,74,.3)}
+.step h3{font-weight:700;font-size:17px;margin-bottom:10px;color:var(--navy)}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.75}
+
+/* ── TESTIMONIALS ── */
+.test-bg{background:#fff}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.tc{padding:26px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg);transition:all .28s}
+.tc:hover{box-shadow:var(--shlg);transform:translateY(-3px)}
+.stars{color:#F59E0B;font-size:15px;margin-bottom:14px}
+.tqt{font-size:14.5px;color:var(--slate);line-height:1.75;margin-bottom:18px;font-style:italic}
+.tau{display:flex;align-items:center;gap:11px}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.tan{font-weight:700;font-size:13.5px}
+.tar{font-size:12px;color:var(--muted)}
+
+/* ── PRICING ── */
+.price-bg{background:linear-gradient(180deg,#F8FAFC 0%,#fff 100%)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
+.pc{padding:34px;border-radius:20px;border:1.5px solid var(--border);background:#fff;transition:all .28s;position:relative}
+.pc.pop{background:var(--navy);border-color:transparent;transform:scale(1.035);box-shadow:0 30px 80px rgba(15,23,42,.22)}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;font-size:11.5px;font-weight:700;padding:5px 16px;border-radius:100px;white-space:nowrap;letter-spacing:.4px;box-shadow:0 4px 14px rgba(22,163,74,.38)}
+.pn{font-weight:700;font-size:13px;margin-bottom:7px}
+.pn.dk{color:rgba(255,255,255,.55)}
+.pp{font-family:'Sora',sans-serif;font-weight:800;font-size:46px;line-height:1;margin-bottom:3px;letter-spacing:-2px}
+.pper{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.pper.dk{color:rgba(255,255,255,.4)}
+.pd{font-size:13.5px;color:var(--muted);margin-bottom:26px;line-height:1.65}
+.pd.dk{color:rgba(255,255,255,.5)}
+.pf{list-style:none;padding:0;margin:0 0 30px}
+.pf li{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--border);color:var(--slate)}
+.pf.dk li{border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.78)}
+.pf li:last-child{border-bottom:none}
+.ck{color:var(--g);font-size:15px;flex-shrink:0}
+.ck.br{color:#4ADE80}
+.btn-plan{width:100%;padding:13px;border-radius:10px;border:none;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-ol{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn-ol:hover{background:var(--g);color:#fff}
+.btn-fl{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;box-shadow:0 6px 20px rgba(22,163,74,.38)}
+.btn-fl:hover{box-shadow:0 10px 30px rgba(22,163,74,.5);transform:translateY(-1px)}
+.btn-wh{background:#fff;color:var(--navy)}
+.btn-wh:hover{background:var(--bg)}
+
+/* ── CTA SECTION ── */
+.cta{padding:100px 32px;background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 55%,#0A4C75 100%);position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-120px;right:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(22,163,74,.18) 0%,transparent 68%);pointer-events:none}
+.cta::after{content:'';position:absolute;bottom:-80px;left:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(14,165,233,.12) 0%,transparent 68%);pointer-events:none}
+.cta-in{max-width:660px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.cta-in h2{font-family:'Sora',sans-serif;font-size:clamp(30px,3.8vw,50px);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-1.5px;margin-bottom:18px}
+.cta-in h2 span{color:#4ADE80}
+.cta-in p{font-size:16.5px;color:rgba(255,255,255,.58);margin-bottom:34px;line-height:1.75}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-cp{padding:14px 30px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:15.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 6px 20px rgba(22,163,74,.38)}
+.btn-cp:hover{background:#15803D;transform:translateY(-2px)}
+.btn-co{padding:14px 30px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;font-size:15.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-co:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:64px 32px 32px;color:rgba(255,255,255,.55)}
+.ft-in{max-width:1200px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-brand-wrap{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ft-lic{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#16A34A,#22C55E);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ft-bn{font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#fff}
+.ft-bn span{color:#4ADE80}
+.ft-desc{font-size:13.5px;line-height:1.75;max-width:270px}
+.ft-col h4{color:#fff;font-weight:700;font-size:13px;margin-bottom:15px;text-transform:uppercase;letter-spacing:.5px}
+.ft-col ul{list-style:none;padding:0;margin:0}
+.ft-col ul li{margin-bottom:10px}
+.ft-col ul li a{font-size:13.5px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .18s}
+.ft-col ul li a:hover{color:#4ADE80}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-bottom p{font-size:13px}
+.ft-links{display:flex;gap:22px}
+.ft-links a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;transition:color .18s}
+.ft-links a:hover{color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo">
+      <div class="logo-ic">🥗</div>
+      Nutri<span>Plan</span>
+    </a>
+    <ul class="nl">
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#demo">Demo</a></li>
+    </ul>
+    <div class="nav-act">
+      <button class="btn-ghost">Log In</button>
+      <button class="btn-nav">Start Free Trial →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="about">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-in">
+    <div>
+      <div class="hero-badge"><span class="pulse"></span> Now with AI-powered meal generation</div>
+      <h1>Nutrition planning that <span class="hl">actually works</span></h1>
+      <p class="hero-sub">Build personalised meal plans in seconds, track client progress effortlessly, and grow your practice — all from one beautiful platform.</p>
+      <div class="hero-ctas">
+        <button class="btn-hp">Start for Free — No credit card</button>
+        <button class="btn-hs">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><polygon points="10,8 16,12 10,16" fill="currentColor"/></svg>
+          Watch Demo
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num">12<em>K+</em></div><div class="lbl">Active practitioners</div></div>
+        <div class="hstat"><div class="num">4.9<em>★</em></div><div class="lbl">Average rating</div></div>
+        <div class="hstat"><div class="num">98<em>%</em></div><div class="lbl">Client satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="h-card">
+        <div class="ch">
+          <div class="av">👩‍⚕️</div>
+          <div class="ch-t">
+            <div class="nm">Sarah Johnson, RD</div>
+            <div class="sb">Client · Week 3 Progress</div>
+          </div>
+        </div>
+        <div class="mt">Today's Meal Plan</div>
+        <div class="mr">
+          <div class="me">🥣</div>
+          <div class="mi"><div class="mn">Greek Yoghurt Parfait</div><div class="md">Breakfast · 08:00</div></div>
+          <div class="mc">320 kcal</div>
+        </div>
+        <div class="mr">
+          <div class="me">🥗</div>
+          <div class="mi"><div class="mn">Grilled Chicken Salad</div><div class="md">Lunch · 13:00</div></div>
+          <div class="mc">450 kcal</div>
+        </div>
+        <div class="mr">
+          <div class="me">🐟</div>
+          <div class="mi"><div class="mn">Baked Salmon & Quinoa</div><div class="md">Dinner · 19:00</div></div>
+          <div class="mc">580 kcal</div>
+        </div>
+        <div class="prog">
+          <div class="pl"><span>Daily calories</span><span>1,350 / 1,800 kcal</span></div>
+          <div class="pb"><div class="pf" style="width:75%"></div></div>
+        </div>
+        <div class="prog" style="margin-top:10px">
+          <div class="pl"><span>Protein</span><span>92g / 120g</span></div>
+          <div class="pb"><div class="pf" style="width:77%;background:linear-gradient(90deg,#0EA5E9,#38BDF8)"></div></div>
+        </div>
+      </div>
+      <div class="fb1">✅ Plan sent to client</div>
+      <div class="fb2">⚡ Generated in 8 seconds</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust">
+  <div class="trust-in">
+    <div class="trust-lbl">Trusted by nutrition professionals worldwide</div>
+    <div class="trust-logos">
+      <div class="tl">NutraCare</div>
+      <div class="tl">HealthFirst</div>
+      <div class="tl">WellPath</div>
+      <div class="tl">FitLife Co.</div>
+      <div class="tl">MindBody</div>
+      <div class="tl">VitaPlus</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="sec feat-bg" id="features">
+  <div class="sec-in">
+    <div class="sec-tag">Features</div>
+    <h2 class="sec-h">Everything to run a world-class nutrition practice</h2>
+    <p class="sec-p">From AI meal planning to client management and billing — NutriPlan puts it all at your fingertips.</p>
+    <div class="fg">
+      <div class="fc">
+        <div class="fi">🤖</div>
+        <div class="ft">AI Meal Plan Builder</div>
+        <div class="fd">Generate fully personalised, macro-balanced meal plans in seconds. Our AI learns client preferences and dietary needs automatically.</div>
+        <div class="ftag">⚡ Most popular</div>
+      </div>
+      <div class="fc">
+        <div class="fi">📊</div>
+        <div class="ft">Client Progress Dashboard</div>
+        <div class="fd">Track weight, macros, measurements, and mood over time. Beautiful charts your clients will love to share on social.</div>
+      </div>
+      <div class="fc">
+        <div class="fi">📱</div>
+        <div class="ft">Branded Mobile App</div>
+        <div class="fd">Your clients log meals, track water, and message you directly — within a beautifully branded app experience under your name.</div>
+        <div class="ftag">iOS & Android</div>
+      </div>
+      <div class="fc">
+        <div class="fi">🍽️</div>
+        <div class="ft">1M+ Food Database</div>
+        <div class="fd">Access over 1 million verified foods with full macro and micronutrient data. Add custom foods and recipes in seconds.</div>
+      </div>
+      <div class="fc">
+        <div class="fi">📅</div>
+        <div class="ft">Smart Scheduling</div>
+        <div class="fd">Let clients book consultations directly. Automated reminders via WhatsApp & email eliminate back-and-forth.</div>
+      </div>
+      <div class="fc">
+        <div class="fi">💳</div>
+        <div class="ft">Invoicing & Payments</div>
+        <div class="fd">Send professional invoices, collect payments online, and manage your entire billing workflow without leaving NutriPlan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="sec how-bg">
+  <div class="sec-in">
+    <div class="sec-tag">How it works</div>
+    <h2 class="sec-h">Up and running in under 5 minutes</h2>
+    <p class="sec-p">No technical setup. Just sign up, add your clients, and start delivering exceptional nutrition guidance from day one.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="sn">1</div>
+        <h3>Create your account</h3>
+        <p>Sign up in 30 seconds. Set your branding, intake forms, and preferences. NutriPlan does the heavy lifting.</p>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <h3>Add your clients</h3>
+        <p>Invite clients via email or shareable link. They complete an intake form and you have everything needed to begin.</p>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <h3>Build & deliver plans</h3>
+        <p>Use AI or manual tools to craft stunning meal plans. Send with one click and track engagement in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="sec test-bg">
+  <div class="sec-in">
+    <div class="sec-tag">Testimonials</div>
+    <h2 class="sec-h">Loved by 12,000+ nutrition professionals</h2>
+    <p class="sec-p">From solo dietitians to large wellness clinics — NutriPlan powers practices of every size.</p>
+    <div class="tg">
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tqt">"NutriPlan has completely transformed how I manage my clients. I save at least 10 hours a week on admin alone. My clients absolutely love the app!"</p>
+        <div class="tau">
+          <div class="tav" style="background:#FEF3C7">👩</div>
+          <div><div class="tan">Dr. Amelia Roberts</div><div class="tar">Registered Dietitian, Cape Town</div></div>
+        </div>
+      </div>
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tqt">"The AI meal builder is genuinely magic. I used to spend 2 hours per client on plans. Now it's 5 minutes — and the quality is actually better."</p>
+        <div class="tau">
+          <div class="tav" style="background:#E0F2FE">👨</div>
+          <div><div class="tan">Marcus Thompson</div><div class="tar">Sports Nutritionist, Johannesburg</div></div>
+        </div>
+      </div>
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tqt">"Finally, a platform that looks as professional as the service I deliver. My clients are always impressed when they see their plans."</p>
+        <div class="tau">
+          <div class="tav" style="background:#F3E8FF">👩</div>
+          <div><div class="tan">Priya Naidoo</div><div class="tar">Nutrition Coach, Durban</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="sec price-bg" id="pricing">
+  <div class="sec-in">
+    <div style="text-align:center">
+      <div class="sec-tag">Pricing</div>
+      <h2 class="sec-h" style="max-width:100%;text-align:center">Simple, transparent pricing</h2>
+      <p class="sec-p" style="margin:0 auto 52px;text-align:center">Start free. Scale as you grow. No hidden fees. Cancel anytime.</p>
+    </div>
+    <div class="pg">
+      <!-- Starter -->
+      <div class="pc">
+        <div class="pn">Starter</div>
+        <div class="pp">R<span style="font-size:30px">299</span></div>
+        <div class="pper">per month</div>
+        <div class="pd">Perfect for solo practitioners just getting started with digital nutrition planning.</div>
+        <ul class="pf">
+          <li><span class="ck">✓</span> Up to 15 active clients</li>
+          <li><span class="ck">✓</span> AI meal plan builder</li>
+          <li><span class="ck">✓</span> 1M+ food database</li>
+          <li><span class="ck">✓</span> Client mobile app</li>
+          <li><span class="ck">✓</span> Basic progress tracking</li>
+          <li><span class="ck">✓</span> Email support</li>
+        </ul>
+        <button class="btn-plan btn-ol">Get Started Free →</button>
+      </div>
+      <!-- Professional -->
+      <div class="pc pop">
+        <div class="pop-badge">⚡ Most Popular</div>
+        <div class="pn dk">Professional</div>
+        <div class="pp" style="color:#fff">R<span style="font-size:30px">699</span></div>
+        <div class="pper dk">per month</div>
+        <div class="pd dk">For growing practices that need advanced tools and unlimited clients.</div>
+        <ul class="pf dk">
+          <li><span class="ck br">✓</span> Unlimited active clients</li>
+          <li><span class="ck br">✓</span> Advanced AI features</li>
+          <li><span class="ck br">✓</span> Branded client portal</li>
+          <li><span class="ck br">✓</span> Appointment scheduling</li>
+          <li><span class="ck br">✓</span> Invoicing & payments</li>
+          <li><span class="ck br">✓</span> Priority support</li>
+        </ul>
+        <button class="btn-plan btn-fl">Start 14-Day Free Trial →</button>
+      </div>
+      <!-- Clinic -->
+      <div class="pc">
+        <div class="pn">Clinic</div>
+        <div class="pp">R<span style="font-size:26px">1,499</span></div>
+        <div class="pper">per month</div>
+        <div class="pd">Built for teams and clinics with multiple practitioners under one roof.</div>
+        <ul class="pf">
+          <li><span class="ck">✓</span> Up to 10 practitioners</li>
+          <li><span class="ck">✓</span> Team collaboration tools</li>
+          <li><span class="ck">✓</span> Custom branding & domain</li>
+          <li><span class="ck">✓</span> Advanced analytics</li>
+          <li><span class="ck">✓</span> API access</li>
+          <li><span class="ck">✓</span> Dedicated account manager</li>
+        </ul>
+        <button class="btn-plan btn-ol">Contact Sales →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO CTA ── -->
+<section class="cta" id="demo">
+  <div class="cta-in">
+    <h2>Ready to transform your <span>nutrition practice?</span></h2>
+    <p>Join 12,000+ nutrition professionals who already use NutriPlan to save time, impress clients, and grow their practice.</p>
+    <div class="cta-btns">
+      <button class="btn-cp">Start Free — No Credit Card Needed</button>
+      <button class="btn-co">Book a Live Demo →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-wrap">
+          <div class="ft-lic">🥗</div>
+          <div class="ft-bn">Nutri<span>Plan</span></div>
+        </div>
+        <p class="ft-desc">The all-in-one nutrition platform for modern dietitians, nutritionists, and wellness coaches.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">POPIA Compliance</a></li>
+          <li><a href="#">GDPR</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2025 NutriPlan. All rights reserved.</p>
+      <div class="ft-links">
+        <a href="#">Twitter / X</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
