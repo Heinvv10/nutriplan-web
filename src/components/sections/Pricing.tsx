@@ -1,143 +1,91 @@
 const PLANS = [
   {
-    name: 'Starter',
-    price: 'R299',
-    per: '/month',
-    desc: 'Perfect for solo practitioners getting started.',
-    features: [
-      'Up to 15 active clients',
-      'AI meal plans',
-      '1M+ food database',
-      'Client app',
-      'Basic tracking',
-      'Email support',
-    ],
-    cta: 'Start Free Trial',
-    href: 'https://app.nutriplan.co.za/register',
-    highlight: false,
+    name:"Starter",
+    price:"R499",
+    period:"/mo",
+    features:["20 clients","AI meal plans","Progress tracking","Email support"],
+    cta:"Get Started",
+    highlighted:false,
   },
   {
-    name: 'Professional',
-    price: 'R699',
-    per: '/month',
-    desc: 'For growing practices that need unlimited everything.',
-    features: [
-      'Unlimited clients',
-      'Advanced AI + custom plans',
-      'Branded portal',
-      'Smart scheduling',
-      'Invoicing & payments',
-      'Priority support',
-      'WhatsApp reminders',
-    ],
-    cta: 'Start Free Trial',
-    href: 'https://app.nutriplan.co.za/register',
-    highlight: true,
+    name:"Professional",
+    price:"R999",
+    period:"/mo",
+    features:["Unlimited clients","Everything in Starter","Smart scheduling","WhatsApp reminders","Billing & invoicing","Priority support"],
+    cta:"Start Free Trial",
+    highlighted:true,
   },
   {
-    name: 'Clinic',
-    price: 'R1,499',
-    per: '/month',
-    desc: 'For teams and multi-practitioner clinics.',
-    features: [
-      'Up to 10 practitioners',
-      'Team collaboration',
-      'Custom domain',
-      'Advanced analytics',
-      'API access',
-      'Account manager',
-      'SLA guarantee',
-    ],
-    cta: 'Contact Sales',
-    href: '/demo',
-    highlight: false,
+    name:"Enterprise",
+    price:"Custom",
+    period:"",
+    features:["Everything in Professional","Multi-practitioner","Custom branding","Dedicated success manager"],
+    cta:"Contact Sales",
+    highlighted:false,
   },
-] as const
+];
 
 export default function Pricing() {
   return (
-    <section className="py-24" style={{ background: '#F8FAFC' }} id="pricing">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
-            style={{ background: '#F0FDF4', color: '#15803D', border: '1px solid #DCFCE7' }}
-          >
-            Pricing
-          </div>
-          <h2
-            className="font-bold mb-4"
-            style={{ fontSize: 'clamp(28px,3.5vw,44px)', color: '#0F172A', letterSpacing: '-1px' }}
-          >
-            Simple, transparent pricing
-          </h2>
-          <p className="text-lg" style={{ color: '#475569' }}>
-            No hidden fees. Cancel anytime. 14-day free trial on all plans.
-          </p>
+    <section id="pricing" style={{ background:"#fff",padding:"96px 24px" }}>
+      <div style={{ maxWidth:1200,margin:"0 auto" }}>
+        <div style={{ textAlign:"center",marginBottom:56 }}>
+          <div style={{ display:"inline-flex",alignItems:"center",background:"#F0FDF4",border:"1px solid #DCFCE7",borderRadius:999,padding:"6px 14px",fontSize:13,color:"#15803D",fontWeight:600,marginBottom:16 }}>Pricing</div>
+          <h2 style={{ fontSize:36,fontWeight:800,color:"#0F172A",margin:"0 0 12px" }}>Simple, transparent pricing</h2>
+          <p style={{ fontSize:16,color:"#475569",margin:0 }}>Start free. Upgrade when you're ready.</p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-6 items-start">
-          {PLANS.map(p => (
+        <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:24,alignItems:"center" }}>
+          {PLANS.map(plan=>(
             <div
-              key={p.name}
-              className={`rounded-2xl bg-white transition-all ${p.highlight ? 'ring-2 ring-green-600 scale-105' : ''}`}
-              style={p.highlight ? {} : { border: '1px solid #E2E8F0' }}
+              key={plan.name}
+              style={{
+                background:"#fff",
+                borderRadius:20,
+                border:plan.highlighted?"2px solid #15803D":"1px solid #E2E8F0",
+                padding:"32px 28px",
+                boxShadow:plan.highlighted?"0 8px 32px rgba(21,128,61,0.15)":"0 2px 8px rgba(0,0,0,0.04)",
+                transform:plan.highlighted?"scale(1.05)":"scale(1)",
+                position:"relative" as const,
+              }}
             >
-              {p.highlight && (
-                <div
-                  className="px-6 py-2.5 text-center text-xs font-bold text-white"
-                  style={{
-                    background: 'linear-gradient(135deg,#15803D,#22C55E)',
-                    borderTopLeftRadius: '16px',
-                    borderTopRightRadius: '16px',
-                  }}
-                >
-                  ⚡ Most Popular
+              {plan.highlighted && (
+                <div style={{ position:"absolute" as const,top:-14,left:"50%",transform:"translateX(-50%)",background:"#15803D",color:"#fff",fontSize:12,fontWeight:700,padding:"4px 16px",borderRadius:999,whiteSpace:"nowrap" as const }}>
+                  Most Popular
                 </div>
               )}
-
-              <div className="p-6 md:p-8">
-                <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: '#94A3B8' }}>
-                  {p.name}
-                </div>
-                <div className="font-bold mb-1" style={{ fontSize: '44px', color: '#0F172A', letterSpacing: '-2px' }}>
-                  {p.price}
-                </div>
-                <div className="text-sm mb-4" style={{ color: '#64748B' }}>{p.per}</div>
-                <p className="text-sm leading-relaxed mb-8" style={{ color: '#64748B' }}>{p.desc}</p>
-
-                <a
-                  href={p.href}
-                  className={`block w-full text-center py-3 rounded-lg text-sm font-semibold no-underline mb-8 transition-all ${p.highlight ? 'text-white hover:opacity-90' : 'hover:bg-green-50'}`}
-                  style={p.highlight
-                    ? { background: '#15803D', color: '#FFFFFF' }
-                    : { color: '#15803D', border: '1.5px solid #DCFCE7' }}
-                >
-                  {p.cta} →
-                </a>
-
-                <ul className="space-y-3">
-                  {p.features.map(f => (
-                    <li key={f} className="flex items-center gap-3 text-sm" style={{ color: '#475569' }}>
-                      <svg
-                        className="w-4 h-4 flex-shrink-0"
-                        style={{ color: '#15803D' }}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
+              <div style={{ fontSize:16,fontWeight:700,color:"#0F172A",marginBottom:8 }}>{plan.name}</div>
+              <div style={{ display:"flex",alignItems:"baseline",gap:4,marginBottom:24 }}>
+                <span style={{ fontSize:36,fontWeight:800,color:plan.highlighted?"#15803D":"#0F172A" }}>{plan.price}</span>
+                {plan.period && <span style={{ fontSize:14,color:"#94A3B8" }}>{plan.period}</span>}
               </div>
+              <div style={{ display:"flex",flexDirection:"column" as const,gap:10,marginBottom:28 }}>
+                {plan.features.map(f=>(
+                  <div key={f} style={{ display:"flex",alignItems:"center",gap:8,fontSize:14,color:"#475569" }}>
+                    <span style={{ color:"#15803D",fontWeight:700 }}>✓</span> {f}
+                  </div>
+                ))}
+              </div>
+              <a
+                href={plan.highlighted?"https://app.nutriplan.co.za/register":"#"}
+                style={{
+                  display:"block",
+                  textAlign:"center" as const,
+                  padding:"12px 20px",
+                  borderRadius:10,
+                  fontWeight:700,
+                  fontSize:15,
+                  background:plan.highlighted?"#15803D":"transparent",
+                  color:plan.highlighted?"#fff":"#15803D",
+                  border:plan.highlighted?"none":"2px solid #15803D",
+                  cursor:"pointer",
+                }}
+              >
+                {plan.cta}
+              </a>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

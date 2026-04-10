@@ -1,97 +1,28 @@
 const STEPS = [
-  {
-    n: '01',
-    icon: '🚀',
-    title: 'Create your account',
-    desc: 'Sign up in 30 seconds. Set your practice branding, intake forms, and pricing. NutriPlan handles the setup.',
-    detail: 'Free 14-day trial. No credit card.',
-  },
-  {
-    n: '02',
-    icon: '👥',
-    title: 'Add your clients',
-    desc: "Invite clients via email or a shareable link. They complete your custom intake form and you're ready to start.",
-    detail: 'Unlimited client invites.',
-  },
-  {
-    n: '03',
-    icon: '🥗',
-    title: 'Build & deliver meal plans',
-    desc: 'Use AI or manual tools to build personalised plans. Send with one click — clients get notified on their app instantly.',
-    detail: 'Average plan time: 28 seconds.',
-  },
-  {
-    n: '04',
-    icon: '📈',
-    title: 'Track and grow',
-    desc: 'Monitor client progress, manage bookings, collect payments, and grow your practice — all from one dashboard.',
-    detail: 'Automated billing & reminders.',
-  },
-] as const
+  { num:"1", title:"Sign up in 2 minutes", desc:"Create your account and connect your first client." },
+  { num:"2", title:"Build AI meal plans", desc:"Tell our AI your client's goals. Get a personalised plan in seconds." },
+  { num:"3", title:"Share and track", desc:"Send the plan via WhatsApp. Watch your client's progress in real time." },
+  { num:"4", title:"Get paid", desc:"Invoice automatically. Clients pay online. You get notified." },
+];
 
 export default function HowItWorks() {
   return (
-    <section className="py-24" style={{ background: '#F8FAFC' }}>
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
-            style={{ background: '#F0FDF4', color: '#15803D', border: '1px solid #DCFCE7' }}
-          >
-            How it works
-          </div>
-          <h2
-            className="font-bold mb-4"
-            style={{ fontSize: 'clamp(28px,3.5vw,44px)', color: '#0F172A', letterSpacing: '-1px' }}
-          >
-            Up and running in under 5 minutes
-          </h2>
-          <p className="text-lg mx-auto" style={{ color: '#475569', maxWidth: '440px' }}>
-            No technical setup required. Just sign up and start serving clients.
-          </p>
+    <section id="how-it-works" style={{ background:"#F8FAFC",padding:"96px 24px",borderTop:"1px solid #E2E8F0" }}>
+      <div style={{ maxWidth:1200,margin:"0 auto" }}>
+        <div style={{ textAlign:"center",marginBottom:56 }}>
+          <div style={{ display:"inline-flex",alignItems:"center",background:"#F0FDF4",border:"1px solid #DCFCE7",borderRadius:999,padding:"6px 14px",fontSize:13,color:"#15803D",fontWeight:600,marginBottom:16 }}>How It Works</div>
+          <h2 style={{ fontSize:36,fontWeight:800,color:"#0F172A",margin:"0 0 12px" }}>Get started in 4 easy steps</h2>
         </div>
-
-        <div className="grid md:grid-cols-4 gap-6">
-          {STEPS.map((s, i) => (
-            <div key={s.n} className="relative">
-              {/* Connector line */}
-              {i < STEPS.length - 1 && (
-                <div
-                  className="hidden md:block absolute top-7 h-px z-0"
-                  style={{
-                    background: 'linear-gradient(90deg,#DCFCE7,#E2E8F0)',
-                    left: '56px',
-                    right: '-24px',
-                  }}
-                />
-              )}
-
-              <div
-                className="bg-white rounded-2xl p-6 relative z-10 h-full"
-                style={{ border: '1px solid #E2E8F0', boxShadow: '0 4px 24px rgba(0,0,0,0.04)' }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
-                    style={{ background: '#F0FDF4', border: '1px solid #DCFCE7' }}
-                  >
-                    {s.icon}
-                  </div>
-                  <span className="font-bold text-2xl" style={{ color: '#E2E8F0', letterSpacing: '-1px' }}>
-                    {s.n}
-                  </span>
-                </div>
-                <h3 className="font-bold mb-2 text-base" style={{ color: '#0F172A' }}>{s.title}</h3>
-                <p className="text-sm leading-relaxed mb-4" style={{ color: '#64748B' }}>{s.desc}</p>
-                <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#15803D' }}>
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#22C55E' }} />
-                  {s.detail}
-                </div>
-              </div>
+        <div style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:24 }}>
+          {STEPS.map(step=>(
+            <div key={step.num} style={{ textAlign:"center" }}>
+              <div style={{ width:60,height:60,borderRadius:"50%",background:"#15803D",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,fontWeight:800,margin:"0 auto 16px" }}>{step.num}</div>
+              <h3 style={{ fontSize:16,fontWeight:700,color:"#0F172A",margin:"0 0 8px" }}>{step.title}</h3>
+              <p style={{ fontSize:14,color:"#475569",margin:0 }}>{step.desc}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

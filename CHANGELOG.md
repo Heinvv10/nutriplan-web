@@ -1,48 +1,37 @@
 # Changelog
 
-## [0.2.0] — 2026-04-03
+## [0.2.0] - 2026-04-03
 
-### Changed — World-class landing page redesign
+### Changed
+- Complete landing page redesign to white/light SaaS theme
+- NutriAdmin/Nutrium quality design standards
+- Embedded product UI mockups in Hero section (dashboard browser preview)
+- All 4 Feature rows rebuilt with realistic inline UI mockups:
+  - AI Meal Plans (meal schedule + macro tracker)
+  - Progress Tracking (weight chart + metrics)
+  - Smart Scheduling (weekly calendar + WhatsApp reminder)
+  - Billing & Invoicing (invoice + revenue tiles)
+- Full Testimonials section (3 cards, 5-star reviews)
+- Pricing section (3 plans: Starter, Professional, Enterprise)
+- CTA section (dark gradient, dual buttons)
+- Footer (4-column links + copyright)
+- HowItWorks section (4-step process)
+- Mobile-responsive layout (inline styles, no Tailwind breakpoints)
+- Simplified globals.css (minimal, clean reset)
+- Navbar simplified (sticky, fixed height 64px)
 
-Complete rewrite of all 10 landing page section components to production-grade SaaS quality.
+### Technical
+- Pure inline styles throughout (no Tailwind classes in JSX)
+- White background (#fff), green accents (#15803D, #22C55E)
+- Dark footer/CTA only (gradient background)
+- Inter font, slate text (#475569)
+- No dark mode, no animations beyond CSS basics
+- Build: TypeScript strict, Next.js 16, Tailwind v4
 
-**Design system:**
-- White (#FFFFFF) base, #F8FAFC alternating section backgrounds
-- Brand green #15803D / #22C55E throughout
-- Inter font, bold headlines (700–800 weight), slate body text (#475569)
-- Subtle card shadows: `0 4px 24px rgba(0,0,0,0.08)`, border `1px solid #E2E8F0`
-- No glassmorphism, no gradient text, no mesh backgrounds
+### Fixed
+- Build errors resolved
+- All sections rendering cleanly
+- HTTP 200 on localhost:3023
 
-**Hero:**
-- Two-column layout: copy left, realistic browser-window dashboard card right
-- Dashboard shows: Good morning Dr. Roberts, quick stats (Active Clients / Plans Due / Appointments), Recent Clients list with status badges, This Week mini calendar with green booked slots
-- Removed floating badges that overlapped hero text
-
-**Features:**
-- 4 alternating rows (text left/UI right then flipped) on white / #F8FAFC backgrounds
-- AI Meal Plans: day-tab selector (Mon–Sun), meal rows with emoji + name + kcal, macro progress bars
-- Progress Tracking: descending bar chart (weight loss), 3 metric tiles, macro progress bars
-- Smart Scheduling: Mon–Fri calendar grid, appointment list, WhatsApp reminder notification
-- Billing: invoice with line items, paid badge, 3 revenue metric tiles
-
-**Other sections:**
-- Navbar: white, logo left, links center, Login + green Start Free Trial right, hamburger mobile
-- LogoBar: trust bar with muted grey partner logos
-- HowItWorks: 4-step horizontal cards with connector lines
-- Testimonials: 3-column grid, white cards with star ratings
-- Pricing: 3-column, Professional plan highlighted with green ring + popular badge
-- CTASection: dark navy/green gradient, two CTAs
-- Footer: dark (#0F172A), 4-column link groups
-
-**Technical:**
-- Zero TypeScript errors
-- Zero console.log usage
-- Build: Next.js 16.2.2 + Turbopack, all routes static
-- Server: PM2 (port 3020, socat bridges 3023→3020)
-- PM2 args corrected from 3023 → 3020 (socat was already bridging)
-
----
-
-## [0.1.0] — 2026-04-03
-
-Initial full Next.js 14 build with Tailwind v4 CSS-first configuration.
+## [0.1.0] - Initial Release
+- Basic landing page structure

@@ -1,407 +1,270 @@
-/* ─────────────────────────────────────────────
-   Features section — 4 alternating rows
-   Backgrounds: white / #F8FAFC / white / #F8FAFC
-   Each row contains real embedded UI mockup
-   ───────────────────────────────────────────── */
+/* Features.tsx — 4 alternating rows with inline UI mockups, pure inline styles */
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
-
-const AI_MEALS = [
-  { time: '08:00', label: 'Breakfast', meal: 'Greek Yoghurt Parfait',   cal: 320, icon: '🥣' },
-  { time: '13:00', label: 'Lunch',     meal: 'Grilled Chicken Salad',   cal: 450, icon: '🥗' },
-  { time: '19:00', label: 'Dinner',    meal: 'Baked Salmon & Quinoa',   cal: 580, icon: '🐟' },
-  { time: '16:00', label: 'Snack',     meal: 'Apple & Almond Butter',   cal: 180, icon: '🍎' },
-] as const
-
-const WEIGHT_WEEKS = [68.0, 67.5, 67.0, 66.2, 65.8, 65.1, 64.5] as const
-
-const SCHEDULE_SLOTS = [
-  { day: 0, time: '09:00', name: 'Sarah J.', type: 'Initial consult' },
-  { day: 1, time: '11:00', name: 'Mark T.',  type: 'Follow-up' },
-  { day: 2, time: '14:00', name: 'Emma W.',  type: 'Review' },
-  { day: 3, time: '10:00', name: 'James K.', type: 'Initial consult' },
-  { day: 4, time: '15:00', name: 'Leah M.',  type: 'Follow-up' },
-] as const
-
-/* ── Mockup 1: AI Meal Plans ── */
-function AIMockup() {
+function AIMealPlanMockup() {
+  const meals = [
+    { time:"08:00", label:"Breakfast", meal:"Greek Yoghurt Parfait", cal:320, icon:"🥣" },
+    { time:"13:00", label:"Lunch",     meal:"Grilled Chicken Salad", cal:450, icon:"🥗" },
+    { time:"19:00", label:"Dinner",    meal:"Baked Salmon & Quinoa", cal:580, icon:"🐟" },
+    { time:"16:00", label:"Snack",     meal:"Apple & Almond Butter", cal:180, icon:"🍎" },
+  ];
+  const macros = [
+    { label:"Calories", pct:85, color:"#15803D" },
+    { label:"Protein",  pct:77, color:"#0D9488" },
+    { label:"Carbs",    pct:60, color:"#2563EB" },
+    { label:"Fat",      pct:55, color:"#7C3AED" },
+  ];
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden" style={{ border: '1px solid #E2E8F0' }}>
+    <div style={{ background:"#fff",borderRadius:16,border:"1px solid #E2E8F0",boxShadow:"0 8px 32px rgba(0,0,0,0.08)",overflow:"hidden" }}>
       {/* Day tabs */}
-      <div className="flex gap-0 px-4 pt-3" style={{ borderBottom: '1px solid #F1F5F9' }}>
-        {DAYS.map((d, i) => (
-          <button
-            key={d}
-            className="px-3 py-2 text-xs font-medium flex-shrink-0"
-            style={i === 3
-              ? { color: '#15803D', borderBottom: '2px solid #15803D', background: 'transparent' }
-              : { color: '#94A3B8', borderBottom: '2px solid transparent' }}
-          >
-            {d}
-          </button>
+      <div style={{ display:"flex",padding:"0 16px",borderBottom:"1px solid #F1F5F9" }}>
+        {days.map((d,i)=>(
+          <div key={d} style={{ padding:"10px 12px",fontSize:12,fontWeight:i===3?700:500,color:i===3?"#15803D":"#94A3B8",borderBottom:i===3?"2px solid #15803D":"2px solid transparent",cursor:"pointer" }}>{d}</div>
         ))}
       </div>
-
       {/* Meal rows */}
-      <div className="p-4 space-y-2">
-        {AI_MEALS.map(m => (
-          <div
-            key={m.meal}
-            className="flex items-center gap-3 p-3 rounded-xl"
-            style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}
-          >
-            <span className="text-xl flex-shrink-0">{m.icon}</span>
-            <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-medium mb-0.5" style={{ color: '#94A3B8' }}>
-                {m.time} · {m.label}
-              </div>
-              <div className="text-sm font-medium truncate" style={{ color: '#0F172A' }}>{m.meal}</div>
+      <div style={{ padding:16,display:"flex",flexDirection:"column",gap:8 }}>
+        {meals.map(m=>(
+          <div key={m.meal} style={{ display:"flex",alignItems:"center",gap:12,padding:"10px 12px",background:"#F8FAFC",borderRadius:10,border:"1px solid #F1F5F9" }}>
+            <span style={{ fontSize:20 }}>{m.icon}</span>
+            <div style={{ flex:1,minWidth:0 }}>
+              <div style={{ fontSize:11,color:"#94A3B8",marginBottom:2 }}>{m.time} · {m.label}</div>
+              <div style={{ fontSize:13,fontWeight:600,color:"#0F172A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{m.meal}</div>
             </div>
-            <span
-              className="text-xs font-bold px-2 py-1 rounded-lg flex-shrink-0"
-              style={{ background: '#DCFCE7', color: '#15803D' }}
-            >
-              {m.cal} kcal
-            </span>
+            <span style={{ fontSize:11,fontWeight:700,padding:"3px 8px",borderRadius:6,background:"#DCFCE7",color:"#15803D",whiteSpace:"nowrap" }}>{m.cal} kcal</span>
           </div>
         ))}
       </div>
-
-      {/* Macro progress */}
-      <div className="mx-4 mb-4 p-3 rounded-xl" style={{ background: '#F0FDF4', border: '1px solid #DCFCE7' }}>
-        <div className="flex justify-between text-xs mb-2.5">
-          <span className="font-medium" style={{ color: '#475569' }}>Daily Macros</span>
-          <span className="font-semibold" style={{ color: '#15803D' }}>1,530 / 1,800 kcal</span>
+      {/* Macro bars */}
+      <div style={{ margin:"0 16px 16px",padding:12,borderRadius:10,background:"#F0FDF4",border:"1px solid #DCFCE7" }}>
+        <div style={{ display:"flex",justifyContent:"space-between",fontSize:12,marginBottom:10 }}>
+          <span style={{ fontWeight:600,color:"#475569" }}>Daily Macros</span>
+          <span style={{ fontWeight:700,color:"#15803D" }}>1,530 / 1,800 kcal</span>
         </div>
-        {[
-          { label: 'Calories', pct: 85, color: '#15803D' },
-          { label: 'Protein',  pct: 77, color: '#0D9488' },
-          { label: 'Carbs',    pct: 60, color: '#2563EB' },
-          { label: 'Fat',      pct: 55, color: '#7C3AED' },
-        ].map(b => (
-          <div key={b.label} className="mb-1.5">
-            <div className="flex justify-between text-[10px] mb-0.5">
-              <span style={{ color: '#94A3B8' }}>{b.label}</span>
-              <span style={{ color: '#475569' }}>{b.pct}%</span>
+        {macros.map(b=>(
+          <div key={b.label} style={{ marginBottom:6 }}>
+            <div style={{ display:"flex",justifyContent:"space-between",fontSize:10,marginBottom:3 }}>
+              <span style={{ color:"#94A3B8" }}>{b.label}</span>
+              <span style={{ color:"#475569" }}>{b.pct}%</span>
             </div>
-            <div className="h-1.5 rounded-full" style={{ background: '#E2E8F0' }}>
-              <div className="h-full rounded-full" style={{ width: `${b.pct}%`, background: b.color }} />
+            <div style={{ height:6,borderRadius:3,background:"#E2E8F0" }}>
+              <div style={{ height:"100%",borderRadius:3,background:b.color,width:`${b.pct}%` }} />
             </div>
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-/* ── Mockup 2: Progress Tracking ── */
-function ProgressMockup() {
-  const maxW = 68.0
-  const minW = 64.5
-
+function ProgressTrackingMockup() {
+  const weeks = [68.0,67.5,67.0,66.2,65.8,65.1,64.5];
+  const maxW = 68.0, minW = 64.5;
+  const metrics = [
+    { label:"Steps today",  val:"8,240", pct:82 },
+    { label:"Water intake", val:"1.8L",  pct:72 },
+    { label:"Protein goal", val:"118g",  pct:90 },
+  ];
   return (
-    <div className="bg-white rounded-xl p-5 shadow-sm" style={{ border: '1px solid #E2E8F0' }}>
-      <div className="flex items-center justify-between mb-4">
+    <div style={{ background:"#fff",borderRadius:16,border:"1px solid #E2E8F0",boxShadow:"0 8px 32px rgba(0,0,0,0.08)",padding:20 }}>
+      <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:16 }}>
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide mb-0.5" style={{ color: '#94A3B8' }}>Weight Progress</div>
-          <div className="text-xl font-bold" style={{ color: '#0F172A', letterSpacing: '-0.5px' }}>Emma van Wyk</div>
+          <div style={{ fontSize:11,fontWeight:700,color:"#94A3B8",textTransform:"uppercase",letterSpacing:1,marginBottom:4 }}>Weight Progress</div>
+          <div style={{ fontSize:18,fontWeight:800,color:"#0F172A" }}>Emma van Wyk</div>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#DCFCE7', color: '#15803D' }}>
-          −3.5 kg ↓
-        </span>
+        <span style={{ fontSize:12,fontWeight:700,padding:"4px 10px",borderRadius:999,background:"#DCFCE7",color:"#15803D" }}>−3.5 kg ↓</span>
       </div>
-
-      {/* Bar chart — bars go DOWN (lower = better) */}
-      <div className="flex items-end gap-1.5 h-16 mb-3">
-        {WEIGHT_WEEKS.map((w, i) => {
-          const pct = ((w - minW) / (maxW - minW)) * 100
-          const isLast = i === WEIGHT_WEEKS.length - 1
+      {/* Bar chart */}
+      <div style={{ display:"flex",alignItems:"flex-end",gap:6,height:64,marginBottom:12 }}>
+        {weeks.map((w,i)=>{
+          const pct = ((w - minW) / (maxW - minW)) * 100;
+          const isLast = i === weeks.length - 1;
           return (
-            <div key={i} className="flex-1 flex flex-col items-center gap-1">
-              <div
-                className="w-full rounded-t-md"
-                style={{ height: `${Math.max(15, pct)}%`, background: isLast ? '#15803D' : '#E2E8F0', minHeight: '8px' }}
-              />
-              <span className="text-[9px]" style={{ color: '#CBD5E1' }}>W{i + 1}</span>
+            <div key={i} style={{ flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:4 }}>
+              <div style={{ width:"100%",borderRadius:"3px 3px 0 0",background:isLast?"#15803D":"#E2E8F0",height:`${Math.max(15,pct)}%`,minHeight:8 }} />
+              <span style={{ fontSize:9,color:"#CBD5E1" }}>W{i+1}</span>
             </div>
-          )
+          );
         })}
       </div>
-
-      <div className="grid grid-cols-3 gap-2 mt-3">
-        {[
-          { label: 'Current', val: '64.5 kg' },
-          { label: 'Goal',    val: '62 kg'   },
-          { label: 'Streak',  val: '21 days' },
-        ].map(s => (
-          <div key={s.label} className="p-2.5 rounded-lg" style={{ background: '#F0FDF4', border: '1px solid #DCFCE7' }}>
-            <div className="text-xs font-bold" style={{ color: '#15803D' }}>{s.val}</div>
-            <div className="text-[10px]" style={{ color: '#94A3B8' }}>{s.label}</div>
+      <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16 }}>
+        {[["64.5 kg","Current"],["62 kg","Goal"],["21 days","Streak"]].map(([v,l])=>(
+          <div key={l} style={{ padding:"10px 8px",borderRadius:8,background:"#F0FDF4",border:"1px solid #DCFCE7",textAlign:"center" }}>
+            <div style={{ fontSize:12,fontWeight:700,color:"#15803D" }}>{v}</div>
+            <div style={{ fontSize:10,color:"#94A3B8" }}>{l}</div>
           </div>
         ))}
       </div>
-
-      <div className="mt-3 space-y-2">
-        {[
-          { label: 'Steps today',  val: '8,240', pct: 82 },
-          { label: 'Water intake', val: '1.8L',  pct: 72 },
-          { label: 'Protein goal', val: '118g',  pct: 90 },
-        ].map(m => (
-          <div key={m.label}>
-            <div className="flex justify-between text-[11px] mb-1">
-              <span style={{ color: '#475569' }}>{m.label}</span>
-              <span style={{ color: '#15803D' }}>{m.val}</span>
-            </div>
-            <div className="h-1.5 rounded-full" style={{ background: '#E2E8F0' }}>
-              <div className="h-full rounded-full" style={{ width: `${m.pct}%`, background: '#15803D' }} />
-            </div>
+      {metrics.map(m=>(
+        <div key={m.label} style={{ marginBottom:10 }}>
+          <div style={{ display:"flex",justifyContent:"space-between",fontSize:11,marginBottom:4 }}>
+            <span style={{ color:"#475569" }}>{m.label}</span>
+            <span style={{ color:"#15803D",fontWeight:600 }}>{m.val}</span>
           </div>
-        ))}
-      </div>
+          <div style={{ height:6,borderRadius:3,background:"#E2E8F0" }}>
+            <div style={{ height:"100%",borderRadius:3,background:"#15803D",width:`${m.pct}%` }} />
+          </div>
+        </div>
+      ))}
     </div>
-  )
+  );
 }
 
-/* ── Mockup 3: Smart Scheduling ── */
 function SchedulingMockup() {
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] as const
-
+  const days = ["Mon","Tue","Wed","Thu","Fri"];
+  const slots = [
+    { day:0,time:"09:00",name:"Sarah J.",type:"Initial consult" },
+    { day:1,time:"11:00",name:"Mark T.", type:"Follow-up" },
+    { day:2,time:"14:00",name:"Emma W.", type:"Review" },
+    { day:3,time:"10:00",name:"James K.",type:"Initial consult" },
+    { day:4,time:"15:00",name:"Leah M.", type:"Follow-up" },
+  ];
   return (
-    <div className="bg-white rounded-xl p-5 shadow-sm" style={{ border: '1px solid #E2E8F0' }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-semibold" style={{ color: '#0F172A' }}>This Week</span>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#DBEAFE', color: '#2563EB' }}>
-          5 sessions
-        </span>
+    <div style={{ background:"#fff",borderRadius:16,border:"1px solid #E2E8F0",boxShadow:"0 8px 32px rgba(0,0,0,0.08)",padding:20 }}>
+      <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16 }}>
+        <span style={{ fontSize:14,fontWeight:700,color:"#0F172A" }}>This Week</span>
+        <span style={{ fontSize:11,fontWeight:700,padding:"4px 10px",borderRadius:999,background:"#DBEAFE",color:"#2563EB" }}>5 sessions</span>
       </div>
-
-      {/* Weekly calendar grid */}
-      <div className="grid grid-cols-5 gap-1 mb-4">
-        {days.map((d, i) => {
-          const slot = SCHEDULE_SLOTS[i]
-          return (
-            <div key={d} className="text-center">
-              <div className="text-[10px] font-medium mb-1" style={{ color: '#94A3B8' }}>{d}</div>
-              <div
-                className="rounded-lg py-1 text-[10px] font-semibold"
-                style={slot
-                  ? { background: '#DBEAFE', color: '#2563EB', border: '1px solid #BFDBFE' }
-                  : { background: '#F8FAFC', color: '#CBD5E1', border: '1px solid #F1F5F9' }}
-              >
-                {slot ? slot.time : '—'}
-              </div>
-            </div>
-          )
-        })}
+      {/* Day headers */}
+      <div style={{ display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:6,marginBottom:16 }}>
+        {days.map((d,i)=>(
+          <div key={d} style={{ textAlign:"center" }}>
+            <div style={{ fontSize:10,color:"#94A3B8",marginBottom:4,fontWeight:500 }}>{d}</div>
+            <div style={{ borderRadius:6,padding:"4px 2px",fontSize:10,fontWeight:700,background:"#DBEAFE",color:"#2563EB",border:"1px solid #BFDBFE" }}>{slots[i].time}</div>
+          </div>
+        ))}
       </div>
-
       {/* Appointment list */}
-      <div className="space-y-2 mb-3">
-        {SCHEDULE_SLOTS.slice(0, 3).map(s => (
-          <div
-            key={s.name}
-            className="flex items-center gap-3 p-2.5 rounded-lg"
-            style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}
-          >
-            <div
-              className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0"
-              style={{ background: '#2563EB' }}
-            >
-              {s.name.split(' ').map(n => n[0]).join('')}
+      <div style={{ display:"flex",flexDirection:"column",gap:8,marginBottom:12 }}>
+        {slots.slice(0,3).map(s=>(
+          <div key={s.name} style={{ display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"#F8FAFC",borderRadius:10,border:"1px solid #F1F5F9" }}>
+            <div style={{ width:28,height:28,borderRadius:"50%",background:"#2563EB",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,flexShrink:0 }}>
+              {s.name.split(" ").map((n: string)=>n[0]).join("")}
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="text-xs font-semibold" style={{ color: '#0F172A' }}>{s.name}</div>
-              <div className="text-[10px]" style={{ color: '#94A3B8' }}>{s.type}</div>
+            <div style={{ flex:1 }}>
+              <div style={{ fontSize:12,fontWeight:600,color:"#0F172A" }}>{s.name}</div>
+              <div style={{ fontSize:10,color:"#94A3B8" }}>{s.type}</div>
             </div>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md" style={{ background: '#DBEAFE', color: '#2563EB' }}>
-              {s.time}
-            </span>
+            <span style={{ fontSize:10,fontWeight:600,padding:"2px 8px",borderRadius:6,background:"#DBEAFE",color:"#2563EB" }}>{s.time}</span>
           </div>
         ))}
       </div>
-
-      {/* WhatsApp reminder notification */}
-      <div
-        className="p-2.5 rounded-lg flex items-center gap-2"
-        style={{ background: '#DCFCE7', border: '1px solid #BBF7D0' }}
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#15803D">
-          <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .103 5.363.1 11.949c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.444h.005c6.585 0 11.946-5.365 11.949-11.951.002-3.196-1.242-6.2-3.479-8.392z"/>
-        </svg>
-        <span className="text-[11px] font-medium" style={{ color: '#15803D' }}>
-          WhatsApp reminders sent to 2 clients for tomorrow
-        </span>
+      {/* WhatsApp reminder */}
+      <div style={{ display:"flex",alignItems:"center",gap:8,padding:"10px 12px",borderRadius:10,background:"#DCFCE7",border:"1px solid #BBF7D0" }}>
+        <span style={{ fontSize:16 }}>💬</span>
+        <span style={{ fontSize:11,fontWeight:600,color:"#15803D" }}>WhatsApp reminders sent to 2 clients for tomorrow</span>
       </div>
     </div>
-  )
+  );
 }
 
-/* ── Mockup 4: Billing ── */
 function BillingMockup() {
+  const items = [
+    { desc:"Initial consultation (60 min)", amount:"R850" },
+    { desc:"Personalised meal plan × 4",   amount:"R1,200" },
+    { desc:"Follow-up sessions × 2",        amount:"R1,100" },
+  ];
   return (
-    <div className="bg-white rounded-xl p-5 shadow-sm" style={{ border: '1px solid #E2E8F0' }}>
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-sm font-semibold" style={{ color: '#0F172A' }}>Invoice #NP-2024-041</span>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#F0FDF4', color: '#15803D' }}>
-          Paid ✓
-        </span>
+    <div style={{ background:"#fff",borderRadius:16,border:"1px solid #E2E8F0",boxShadow:"0 8px 32px rgba(0,0,0,0.08)",padding:20 }}>
+      <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16 }}>
+        <span style={{ fontSize:14,fontWeight:700,color:"#0F172A" }}>Invoice #NP-2024-041</span>
+        <span style={{ fontSize:11,fontWeight:700,padding:"4px 10px",borderRadius:999,background:"#F0FDF4",color:"#15803D" }}>Paid ✓</span>
       </div>
-
-      {/* Client row */}
-      <div className="flex items-center gap-3 mb-4 p-3 rounded-lg" style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}>
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-          style={{ background: '#7C3AED' }}
-        >
-          CL
-        </div>
+      {/* Client */}
+      <div style={{ display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:"#F8FAFC",borderRadius:10,border:"1px solid #F1F5F9",marginBottom:16 }}>
+        <div style={{ width:32,height:32,borderRadius:"50%",background:"#7C3AED",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:700,flexShrink:0 }}>CL</div>
         <div>
-          <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>Claire Louw</div>
-          <div className="text-xs" style={{ color: '#94A3B8' }}>3-month nutrition programme</div>
+          <div style={{ fontSize:13,fontWeight:600,color:"#0F172A" }}>Claire Louw</div>
+          <div style={{ fontSize:11,color:"#94A3B8" }}>3-month nutrition programme</div>
         </div>
       </div>
-
       {/* Line items */}
-      <div className="space-y-2 mb-4">
-        {[
-          { desc: 'Initial consultation (60 min)', amount: 'R850'   },
-          { desc: 'Personalised meal plan × 4',   amount: 'R1,200' },
-          { desc: 'Follow-up sessions × 2',        amount: 'R1,100' },
-        ].map(item => (
-          <div key={item.desc} className="flex justify-between text-xs">
-            <span style={{ color: '#475569' }}>{item.desc}</span>
-            <span className="font-semibold" style={{ color: '#0F172A' }}>{item.amount}</span>
+      <div style={{ display:"flex",flexDirection:"column",gap:8,marginBottom:16 }}>
+        {items.map(item=>(
+          <div key={item.desc} style={{ display:"flex",justifyContent:"space-between",fontSize:12 }}>
+            <span style={{ color:"#475569" }}>{item.desc}</span>
+            <span style={{ fontWeight:600,color:"#0F172A" }}>{item.amount}</span>
           </div>
         ))}
       </div>
-
       {/* Total */}
-      <div className="flex justify-between pt-3 mb-4" style={{ borderTop: '1px solid #F1F5F9' }}>
-        <span className="text-sm font-semibold" style={{ color: '#0F172A' }}>Total</span>
-        <span className="text-lg font-bold" style={{ color: '#7C3AED', letterSpacing: '-0.5px' }}>R3,150</span>
+      <div style={{ display:"flex",justifyContent:"space-between",padding:"12px 0",borderTop:"1px solid #F1F5F9",marginBottom:16 }}>
+        <span style={{ fontSize:14,fontWeight:700,color:"#0F172A" }}>Total</span>
+        <span style={{ fontSize:18,fontWeight:800,color:"#7C3AED" }}>R3,150</span>
       </div>
-
-      {/* Revenue metric tiles */}
-      <div className="grid grid-cols-3 gap-2">
-        {[
-          { label: 'This month',    val: 'R24,500' },
-          { label: 'Outstanding',   val: 'R3,200'  },
-          { label: 'Clients billed',val: '18'      },
-        ].map(s => (
-          <div key={s.label} className="p-2.5 rounded-lg text-center" style={{ background: '#F5F3FF', border: '1px solid #DDD6FE' }}>
-            <div className="text-xs font-bold" style={{ color: '#7C3AED' }}>{s.val}</div>
-            <div className="text-[10px]" style={{ color: '#94A3B8' }}>{s.label}</div>
+      {/* Revenue tiles */}
+      <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8 }}>
+        {[["R24,500","This month"],["R3,200","Outstanding"],["18","Clients billed"]].map(([v,l])=>(
+          <div key={l} style={{ padding:"10px 8px",borderRadius:8,background:"#F5F3FF",border:"1px solid #DDD6FE",textAlign:"center" }}>
+            <div style={{ fontSize:12,fontWeight:700,color:"#7C3AED" }}>{v}</div>
+            <div style={{ fontSize:10,color:"#94A3B8" }}>{l}</div>
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-/* ── Feature rows data ── */
 const FEATURES = [
   {
-    tag: 'AI-Powered',
-    title: 'Meal plans in under 30 seconds',
-    desc: "Tell our AI your client's goals, preferences, and allergies. It generates a fully personalised, macro-balanced meal plan instantly. Review, tweak, and send — all in one click.",
-    cta: 'See how it works →',
-    bg: '#FFFFFF',
-    Mockup: AIMockup,
+    tag:"AI Meal Plans",
+    title:"Generate complete meal plans in 30 seconds",
+    body:"AI trained on HPCSA guidelines generates personalised plans for each client. Review, tweak, and send — all in one click.",
+    imageLeft:false,
+    Mockup:AIMealPlanMockup,
   },
   {
-    tag: 'Progress Tracking',
-    title: 'Beautiful progress dashboards clients love',
-    desc: 'Weight, measurements, macros, and mood — all tracked automatically. Clients log meals from their phone and you see everything live in your dashboard.',
-    cta: 'View dashboard demo →',
-    bg: '#F8FAFC',
-    Mockup: ProgressMockup,
+    tag:"Progress Tracking",
+    title:"Track every client's journey with precision",
+    body:"Visual progress charts, streak tracking, and macro breakdowns in real time. Clients log from their phone — you see everything live.",
+    imageLeft:true,
+    Mockup:ProgressTrackingMockup,
   },
   {
-    tag: 'Smart Scheduling',
-    title: 'Smart booking that eliminates no-shows',
-    desc: 'Share your booking link. Clients pick a time. Automated WhatsApp and email reminders send 24h and 1h before — cutting no-shows by up to 60%.',
-    cta: 'Learn more →',
-    bg: '#FFFFFF',
-    Mockup: SchedulingMockup,
+    tag:"Smart Scheduling",
+    title:"Never miss an appointment again",
+    body:"Smart scheduling with automated WhatsApp reminders keeps clients showing up. Share your booking link and let NutriPlan handle the rest.",
+    imageLeft:false,
+    Mockup:SchedulingMockup,
   },
   {
-    tag: 'Billing',
-    title: 'HPCSA-compliant invoicing built in',
-    desc: "Create professional invoices, accept card payments online, and track what's outstanding — without ever leaving NutriPlan.",
-    cta: 'See billing features →',
-    bg: '#F8FAFC',
-    Mockup: BillingMockup,
+    tag:"Billing & Invoicing",
+    title:"Get paid faster with automated billing",
+    body:"Professional invoices sent automatically. Clients pay online. You get notified. HPCSA-compliant invoicing built right in.",
+    imageLeft:true,
+    Mockup:BillingMockup,
   },
-] as const
+];
 
 export default function Features() {
   return (
-    <section className="py-24" id="features" style={{ background: '#ffffff' }}>
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="features" style={{ background:"#fff",padding:"80px 24px" }}>
+      <div style={{ maxWidth:1200,margin:"0 auto" }}>
         {/* Section header */}
-        <div className="text-center mb-16">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
-            style={{ background: '#F0FDF4', color: '#15803D', border: '1px solid #DCFCE7' }}
-          >
-            Features
-          </div>
-          <h2
-            className="font-bold mb-4"
-            style={{ fontSize: 'clamp(28px,3.5vw,44px)', color: '#0F172A', letterSpacing: '-1px' }}
-          >
-            Everything you need to run<br />a world-class practice
-          </h2>
-          <p className="text-lg mx-auto" style={{ color: '#475569', maxWidth: '520px' }}>
-            Built specifically for South African dietitians, nutritionists, and wellness coaches.
-          </p>
+        <div style={{ textAlign:"center",marginBottom:64 }}>
+          <div style={{ display:"inline-flex",alignItems:"center",gap:8,background:"#F0FDF4",border:"1px solid #DCFCE7",borderRadius:999,padding:"6px 14px",fontSize:13,color:"#15803D",fontWeight:600,marginBottom:16 }}>Features</div>
+          <h2 style={{ fontSize:40,fontWeight:800,color:"#0F172A",margin:"0 0 16px",lineHeight:1.1 }}>Everything you need to run<br />a world-class practice</h2>
+          <p style={{ fontSize:17,color:"#475569",maxWidth:520,margin:"0 auto" }}>Built specifically for South African dietitians, nutritionists, and wellness coaches.</p>
         </div>
 
-        {/* Alternating rows */}
-        <div className="space-y-4">
-          {FEATURES.map(({ tag, title, desc, cta, bg, Mockup }, i) => {
-            const reversed = i % 2 === 1
-            return (
-              <div
-                key={title}
-                className="grid md:grid-cols-2 gap-12 items-center px-8 md:px-12 py-12 rounded-2xl"
-                style={{ background: bg, border: '1px solid #E2E8F0' }}
-              >
-                {/* Text column */}
-                <div className={reversed ? 'md:order-2' : ''}>
-                  <div
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-4"
-                    style={{ color: '#15803D' }}
-                  >
-                    {tag}
-                  </div>
-                  <h3
-                    className="font-bold mb-4"
-                    style={{ fontSize: 'clamp(22px,2.5vw,28px)', color: '#0F172A', letterSpacing: '-0.5px' }}
-                  >
-                    {title}
-                  </h3>
-                  <p className="leading-relaxed mb-6" style={{ color: '#475569', fontSize: '16px' }}>
-                    {desc}
-                  </p>
-                  <a
-                    href="#"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold no-underline transition-all hover:gap-2.5"
-                    style={{ color: '#15803D' }}
-                  >
-                    {cta}
-                  </a>
-                </div>
-
-                {/* UI mockup column */}
-                <div className={reversed ? 'md:order-1' : ''}>
-                  <Mockup />
-                </div>
+        {/* Feature rows */}
+        <div style={{ display:"flex",flexDirection:"column",gap:32 }}>
+          {FEATURES.map(({ tag,title,body,imageLeft,Mockup })=>(
+            <div key={title} style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:64,alignItems:"center",padding:"80px 0",borderBottom:"1px solid #F1F5F9" }}>
+              {/* Text */}
+              <div style={{ order:imageLeft?2:1 }}>
+                <div style={{ display:"inline-flex",alignItems:"center",fontSize:12,fontWeight:700,color:"#15803D",textTransform:"uppercase" as const,letterSpacing:2,marginBottom:16 }}>{tag}</div>
+                <h3 style={{ fontSize:30,fontWeight:800,color:"#0F172A",margin:"0 0 16px",lineHeight:1.2 }}>{title}</h3>
+                <p style={{ fontSize:16,color:"#475569",lineHeight:1.7,margin:0 }}>{body}</p>
               </div>
-            )
-          })}
+              {/* Mockup */}
+              <div style={{ order:imageLeft?1:2 }}>
+                <Mockup />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,215 +1,70 @@
-'use client'
-
-const CLIENTS = [
-  { initials: 'RD', color: '#15803D' },
-  { initials: 'SN', color: '#0D9488' },
-  { initials: 'NC', color: '#2563EB' },
-  { initials: 'CD', color: '#7C3AED' },
-  { initials: 'WC', color: '#DC2626' },
-]
-
-const STATS = [
-  { label: 'Active Clients', val: '12', icon: '👥' },
-  { label: 'Plans Due',      val: '3',  icon: '📋' },
-  { label: 'Appointments',   val: '2',  icon: '📅' },
-]
-
-const RECENT_CLIENTS = [
-  { name: 'Sarah Johnson',   goal: 'Weight Loss',  date: '2 Apr', status: 'On Track',  statusColor: '#15803D', statusBg: '#DCFCE7' },
-  { name: 'Emma van Wyk',    goal: 'Sports Perf.', date: '1 Apr', status: 'Due Today', statusColor: '#D97706', statusBg: '#FEF3C7' },
-  { name: 'Mark Thompson',   goal: 'Diabetes Mgmt',date: '30 Mar',status: 'Review',    statusColor: '#2563EB', statusBg: '#DBEAFE' },
-]
-
-const WEEK = [
-  { day: 'Mon', booked: true  },
-  { day: 'Tue', booked: false },
-  { day: 'Wed', booked: true  },
-  { day: 'Thu', booked: true  },
-  { day: 'Fri', booked: false },
-]
-
-function DashboardCard() {
-  return (
-    <div
-      className="w-full bg-white rounded-2xl overflow-hidden"
-      style={{ boxShadow: '0 24px 80px rgba(0,0,0,0.10)', border: '1px solid #E2E8F0', maxWidth: '480px' }}
-    >
-      {/* Browser window bar */}
-      <div className="px-4 py-3 flex items-center gap-2" style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-        <div className="w-3 h-3 rounded-full" style={{ background: '#FF5F57' }} />
-        <div className="w-3 h-3 rounded-full" style={{ background: '#FEBC2E' }} />
-        <div className="w-3 h-3 rounded-full" style={{ background: '#28C840' }} />
-        <div className="flex-1 mx-3 h-6 rounded-md flex items-center px-3" style={{ background: '#E2E8F0' }}>
-          <span className="text-[11px]" style={{ color: '#94A3B8' }}>app.nutriplan.co.za/dashboard</span>
-        </div>
-      </div>
-
-      {/* App header */}
-      <div className="px-5 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid #F1F5F9' }}>
-        <div>
-          <div className="text-sm font-bold" style={{ color: '#0F172A' }}>Good morning, Dr. Roberts 👋</div>
-          <div className="text-xs mt-0.5" style={{ color: '#94A3B8' }}>Friday, 3 April 2026</div>
-        </div>
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg,#15803D,#22C55E)' }}
-        >
-          DR
-        </div>
-      </div>
-
-      {/* Quick stats */}
-      <div className="grid grid-cols-3 gap-2.5 px-5 py-4" style={{ borderBottom: '1px solid #F1F5F9' }}>
-        {STATS.map(s => (
-          <div key={s.label} className="rounded-xl p-3 text-center" style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}>
-            <div className="text-base mb-0.5">{s.icon}</div>
-            <div className="text-xl font-bold" style={{ color: '#0F172A', letterSpacing: '-0.5px' }}>{s.val}</div>
-            <div className="text-[10px] leading-tight mt-0.5" style={{ color: '#94A3B8' }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Recent clients */}
-      <div className="px-5 py-4" style={{ borderBottom: '1px solid #F1F5F9' }}>
-        <div className="text-xs font-semibold mb-3" style={{ color: '#475569' }}>Recent Clients</div>
-        <div className="space-y-2">
-          {RECENT_CLIENTS.map(c => (
-            <div
-              key={c.name}
-              className="flex items-center gap-2.5 p-2.5 rounded-lg"
-              style={{ background: '#F8FAFC', border: '1px solid #F1F5F9' }}
-            >
-              <div
-                className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0"
-                style={{ background: '#15803D' }}
-              >
-                {c.name.split(' ').map(n => n[0]).join('')}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-semibold truncate" style={{ color: '#0F172A' }}>{c.name}</div>
-                <div className="text-[10px]" style={{ color: '#94A3B8' }}>{c.goal} · {c.date}</div>
-              </div>
-              <span
-                className="text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
-                style={{ background: c.statusBg, color: c.statusColor }}
-              >
-                {c.status}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Mini calendar */}
-      <div className="px-5 py-4">
-        <div className="text-xs font-semibold mb-3" style={{ color: '#475569' }}>This Week</div>
-        <div className="grid grid-cols-5 gap-1.5">
-          {WEEK.map(d => (
-            <div key={d.day} className="text-center">
-              <div className="text-[10px] mb-1" style={{ color: '#94A3B8' }}>{d.day}</div>
-              <div
-                className="rounded-lg py-2"
-                style={d.booked
-                  ? { background: '#DCFCE7', border: '1px solid #BBF7D0' }
-                  : { background: '#F8FAFC', border: '1px solid #F1F5F9' }}
-              >
-                <div
-                  className="text-[11px] font-bold"
-                  style={{ color: d.booked ? '#15803D' : '#CBD5E1' }}
-                >
-                  {d.booked ? '●' : '·'}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export default function Hero() {
   return (
-    <section className="pt-24 pb-16 overflow-hidden" style={{ background: '#FFFFFF' }}>
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-
-          {/* Left — copy */}
-          <div className="py-8 md:py-16">
-            {/* Trust badge */}
-            <div
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6"
-              style={{ background: '#DCFCE7', color: '#15803D', border: '1px solid #BBF7D0' }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ background: '#22C55E', animation: 'pulse-dot 2s infinite' }}
-              />
-              Trusted by 12,000+ South African practitioners
-            </div>
-
-            <h1
-              className="font-bold mb-5 leading-tight"
-              style={{ fontSize: 'clamp(34px,4.5vw,56px)', color: '#0F172A', letterSpacing: '-1.5px' }}
-            >
-              The nutrition platform<br />
-              <span style={{ color: '#15803D' }}>built for dietitians.</span>
-            </h1>
-
-            <p className="mb-8 leading-relaxed" style={{ fontSize: '18px', color: '#475569', maxWidth: '440px' }}>
-              Build personalised meal plans in seconds, manage clients effortlessly, and grow your
-              practice — all in one platform designed for South African nutrition professionals.
-            </p>
-
-            <div className="flex flex-wrap gap-3 mb-10">
-              <a
-                href="https://app.nutriplan.co.za/register"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-semibold text-white no-underline transition-all hover:opacity-90 hover:shadow-lg"
-                style={{ background: '#15803D', boxShadow: '0 4px 16px rgba(21,128,61,0.3)' }}
-              >
-                Start Free Trial
-                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </a>
-              <a
-                href="/demo"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[15px] font-medium no-underline transition-all hover:bg-slate-50"
-                style={{ color: '#334155', border: '1.5px solid #E2E8F0', background: '#fff' }}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#15803D"><path d="M8 5v14l11-7z" /></svg>
-                Watch 3-min Demo
-              </a>
-            </div>
-
-            {/* Social proof */}
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-2">
-                {CLIENTS.map(c => (
-                  <div
-                    key={c.initials}
-                    className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-[10px] font-bold"
-                    style={{ background: c.color }}
-                  >
-                    {c.initials}
-                  </div>
-                ))}
-              </div>
-              <div>
-                <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>
-                  <span style={{ color: '#F59E0B' }}>★★★★★</span> 4.9/5
-                </div>
-                <div className="text-xs" style={{ color: '#64748B' }}>from 2,400+ reviews</div>
-              </div>
-            </div>
+    <section style={{ background:"#fff",padding:"80px 24px 96px",minHeight:"90vh",display:"flex",alignItems:"center" }}>
+      <div style={{ maxWidth:1200,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1fr",gap:64,alignItems:"center",width:"100%" }}>
+        {/* LEFT */}
+        <div>
+          <div style={{ display:"inline-flex",alignItems:"center",gap:8,background:"#F0FDF4",border:"1px solid #BBF7D0",borderRadius:999,padding:"6px 14px",fontSize:13,color:"#15803D",fontWeight:600,marginBottom:24 }}>
+            🌿 Trusted by 2,400+ dietitians
           </div>
+          <h1 style={{ fontSize:52,fontWeight:800,lineHeight:1.1,color:"#0F172A",margin:"0 0 20px" }}>
+            The smarter way to run your <span style={{ color:"#15803D" }}>nutrition practice</span>
+          </h1>
+          <p style={{ fontSize:18,color:"#475569",lineHeight:1.7,margin:"0 0 36px",maxWidth:480 }}>
+            AI-powered meal plans, progress tracking, and client management — built for South African dietitians.
+          </p>
+          <div style={{ display:"flex",gap:12,flexWrap:"wrap",marginBottom:36 }}>
+            <a href="https://app.nutriplan.co.za/register" style={{ background:"#15803D",color:"#fff",padding:"14px 28px",borderRadius:8,fontWeight:700,fontSize:16,display:"inline-flex",alignItems:"center",gap:8 }}>Start Free Trial →</a>
+            <a href="/demo" style={{ border:"1.5px solid #E2E8F0",color:"#0F172A",padding:"14px 28px",borderRadius:8,fontWeight:600,fontSize:16 }}>Watch Demo</a>
+          </div>
+          <div style={{ display:"flex",alignItems:"center",gap:12 }}>
+            <div style={{ display:"flex" }}>
+              {["RD","SN","NC","CD","WC"].map((i,idx)=>(
+                <div key={i} style={{ width:36,height:36,borderRadius:"50%",background:"#15803D",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,border:"2px solid #fff",marginLeft:idx>0?-8:0 }}>{i}</div>
+              ))}
+            </div>
+            <span style={{ fontSize:14,color:"#475569" }}>⭐ 4.9/5 from 2,400+ reviews</span>
+          </div>
+        </div>
 
-          {/* Right — dashboard product UI */}
-          <div className="flex justify-center md:justify-end items-center animate-float">
-            <DashboardCard />
+        {/* RIGHT — Fake browser/dashboard */}
+        <div style={{ borderRadius:16,overflow:"hidden",boxShadow:"0 24px 64px rgba(0,0,0,0.12)",border:"1px solid #E2E8F0" }}>
+          {/* Browser bar */}
+          <div style={{ background:"#F1F5F9",padding:"10px 16px",display:"flex",alignItems:"center",gap:8 }}>
+            <div style={{ width:10,height:10,borderRadius:"50%",background:"#EF4444" }} />
+            <div style={{ width:10,height:10,borderRadius:"50%",background:"#F59E0B" }} />
+            <div style={{ width:10,height:10,borderRadius:"50%",background:"#22C55E" }} />
+            <div style={{ flex:1,background:"#fff",borderRadius:6,padding:"4px 12px",fontSize:12,color:"#64748B",marginLeft:8 }}>app.nutriplan.co.za/dashboard</div>
+          </div>
+          {/* Dashboard content */}
+          <div style={{ background:"#fff",padding:24 }}>
+            <p style={{ fontSize:18,fontWeight:700,color:"#0F172A",marginBottom:4 }}>Good morning, Dr. Roberts 👋</p>
+            <p style={{ fontSize:13,color:"#94A3B8",marginBottom:20 }}>Thursday, 3 April 2026</p>
+            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:24 }}>
+              {[["12","Active Clients"],["3","Plans Due"],["2","Appointments"]].map(([n,l])=>(
+                <div key={l} style={{ background:"#F8FAFC",borderRadius:10,padding:"14px 12px",textAlign:"center",border:"1px solid #E2E8F0" }}>
+                  <div style={{ fontSize:22,fontWeight:800,color:"#15803D" }}>{n}</div>
+                  <div style={{ fontSize:11,color:"#64748B",marginTop:2 }}>{l}</div>
+                </div>
+              ))}
+            </div>
+            <p style={{ fontSize:12,fontWeight:700,color:"#94A3B8",textTransform:"uppercase",letterSpacing:1,marginBottom:12 }}>Recent Clients</p>
+            {[
+              {name:"Sarah Johnson",goal:"Weight Loss",status:"On Track",green:true},
+              {name:"James Peters",goal:"Muscle Gain",status:"Review",green:false},
+              {name:"Anele Khumalo",goal:"Diabetes Mgmt",status:"On Track",green:true},
+            ].map(c=>(
+              <div key={c.name} style={{ display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid #F1F5F9" }}>
+                <div>
+                  <div style={{ fontSize:13,fontWeight:600,color:"#0F172A" }}>{c.name}</div>
+                  <div style={{ fontSize:11,color:"#94A3B8" }}>{c.goal}</div>
+                </div>
+                <span style={{ fontSize:11,fontWeight:600,padding:"3px 10px",borderRadius:999,background:c.green?"#F0FDF4":"#FEF9C3",color:c.green?"#15803D":"#92400E" }}>{c.status}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
